@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+if ! id -u henyali >/dev/null 2>&1; then
+    adduser --system --group --no-create-home --home /var/lib/henyali henyali
+fi
+
+mkdir -p /var/lib/henyali /etc/henyali
+chown henyali:henyali /var/lib/henyali
+chmod 0700 /var/lib/henyali
+chmod 0750 /etc/henyali
+
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload || true
+fi
+
+echo "Henyali installed. Configure /etc/henyali/henyali.env and enable with: sudo systemctl enable --now henyali-server"

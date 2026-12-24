@@ -1,0 +1,38 @@
+{
+  "name": "henyali",
+  "version-semver": "0.1.0",
+  "description": "Henyali — Enterprise Zero-Knowledge Encrypted Key-Value & Note Vault",
+  "dependencies": [
+    {
+      "name": "openssl",
+      "version>=": "3.2.0"
+    },
+    {
+      "name": "curl",
+      "default-features": false,
+      "features": [
+        "ssl"
+      ]
+    },
+    {
+      "name": "cpp-httplib",
+      "default-features": false,
+      "features": [
+        "openssl",
+        "zlib"
+      ]
+    },
+    "nlohmann-json",
+    "zlib",
+    "spdlog",
+    "catch2",
+    {
+      "name": "webview2",
+      "platform": "windows"
+    },
+    {
+      "name": "wil",
+      "platform": "windows"
+    }
+  ]
+}

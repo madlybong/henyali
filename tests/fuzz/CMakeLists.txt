@@ -1,0 +1,9 @@
+add_executable(fuzz_vault_envelope fuzz_vault_envelope.cpp)
+target_link_libraries(fuzz_vault_envelope PRIVATE henyali_core)
+target_compile_options(fuzz_vault_envelope PRIVATE -fsanitize=fuzzer,address,undefined)
+target_link_options(fuzz_vault_envelope PRIVATE -fsanitize=fuzzer,address,undefined)
+
+add_executable(fuzz_three_way_merge fuzz_three_way_merge.cpp)
+target_link_libraries(fuzz_three_way_merge PRIVATE henyali_core)
+target_compile_options(fuzz_three_way_merge PRIVATE -fsanitize=fuzzer,address,undefined)
+target_link_options(fuzz_three_way_merge PRIVATE -fsanitize=fuzzer,address,undefined)

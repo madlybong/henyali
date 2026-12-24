@@ -1,0 +1,22 @@
+{
+  "name": "@henyali/cloud-auth",
+  "version": "0.1.0",
+  "exports": "./main.ts",
+  "imports": {
+    "hono": "jsr:@hono/hono@^4.7.0",
+    "hono/cookie": "jsr:@hono/hono@^4.7.0/cookie",
+    "@neondatabase/serverless": "npm:@neondatabase/serverless@^0.10.4"
+  },
+  "tasks": {
+    "dev": "deno run --allow-net --allow-env --allow-read --watch main.ts",
+    "start": "deno run --allow-net --allow-env --allow-read main.ts",
+    "check": "deno check main.ts tests/app_test.ts",
+    "test": "deno test --allow-env --allow-net --allow-read tests/",
+    "migrate": "deno run --allow-net --allow-env --allow-read scripts/migrate.ts"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true
+  }
+}

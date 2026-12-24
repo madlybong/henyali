@@ -1,0 +1,162 @@
+{
+  "cases": [
+    {
+      "name": "concurrent_edit_and_folder_cycle",
+      "base": {
+        "schema_version": 1,
+        "vault_id": "v1",
+        "revision": 1,
+        "updated_at": "2026-01-01T00:00:00.000Z",
+        "last_device_id": "dev-a",
+        "folders": [
+          {
+            "id": "fa",
+            "parent_id": null,
+            "name": "A",
+            "icon": "folder",
+            "sort_order": 0,
+            "updated_at": "2026-01-01T00:00:00.000Z",
+            "deleted_at": null
+          },
+          {
+            "id": "fb",
+            "parent_id": null,
+            "name": "B",
+            "icon": "folder",
+            "sort_order": 1,
+            "updated_at": "2026-01-01T00:00:00.000Z",
+            "deleted_at": null
+          }
+        ],
+        "items": [
+          {
+            "id": "item-1",
+            "type": "note",
+            "title": "Runbook",
+            "folder_id": "fa",
+            "tags": [
+              "ops"
+            ],
+            "favorite": false,
+            "created_at": "2026-01-01T00:00:00.000Z",
+            "updated_at": "2026-01-01T00:00:00.000Z",
+            "rev": 1,
+            "device_id": "dev-a",
+            "deleted_at": null,
+            "summary": "",
+            "kv_fields": [],
+            "note_content": "v1",
+            "note_format": "markdown",
+            "note_language": "markdown",
+            "history": []
+          }
+        ]
+      },
+      "local": {
+        "schema_version": 1,
+        "vault_id": "v1",
+        "revision": 2,
+        "updated_at": "2026-01-01T00:00:00.000Z",
+        "last_device_id": "dev-a",
+        "folders": [
+          {
+            "id": "fa",
+            "parent_id": "fb",
+            "name": "A",
+            "icon": "folder",
+            "sort_order": 0,
+            "updated_at": "2026-01-02T10:00:00.000Z",
+            "deleted_at": null
+          },
+          {
+            "id": "fb",
+            "parent_id": null,
+            "name": "B",
+            "icon": "folder",
+            "sort_order": 1,
+            "updated_at": "2026-01-01T00:00:00.000Z",
+            "deleted_at": null
+          }
+        ],
+        "items": [
+          {
+            "id": "item-1",
+            "type": "note",
+            "title": "Runbook",
+            "folder_id": "fa",
+            "tags": [
+              "ops"
+            ],
+            "favorite": false,
+            "created_at": "2026-01-01T00:00:00.000Z",
+            "updated_at": "2026-01-02T10:00:00.000Z",
+            "rev": 2,
+            "device_id": "win-1",
+            "deleted_at": null,
+            "summary": "",
+            "kv_fields": [],
+            "note_content": "local-edit",
+            "note_format": "markdown",
+            "note_language": "markdown",
+            "history": []
+          }
+        ]
+      },
+      "remote": {
+        "schema_version": 1,
+        "vault_id": "v1",
+        "revision": 2,
+        "updated_at": "2026-01-01T00:00:00.000Z",
+        "last_device_id": "dev-a",
+        "folders": [
+          {
+            "id": "fa",
+            "parent_id": null,
+            "name": "A",
+            "icon": "folder",
+            "sort_order": 0,
+            "updated_at": "2026-01-01T00:00:00.000Z",
+            "deleted_at": null
+          },
+          {
+            "id": "fb",
+            "parent_id": "fa",
+            "name": "B",
+            "icon": "folder",
+            "sort_order": 1,
+            "updated_at": "2026-01-02T11:00:00.000Z",
+            "deleted_at": null
+          }
+        ],
+        "items": [
+          {
+            "id": "item-1",
+            "type": "note",
+            "title": "Runbook",
+            "folder_id": "fa",
+            "tags": [
+              "ops"
+            ],
+            "favorite": false,
+            "created_at": "2026-01-01T00:00:00.000Z",
+            "updated_at": "2026-01-02T11:00:00.000Z",
+            "rev": 2,
+            "device_id": "web-1",
+            "deleted_at": null,
+            "summary": "",
+            "kv_fields": [],
+            "note_content": "remote-edit",
+            "note_format": "markdown",
+            "note_language": "markdown",
+            "history": []
+          }
+        ]
+      },
+      "expected_conflict_ids": [
+        "item-1-conflict-win-1-2"
+      ],
+      "expected_item_count": 2,
+      "expected_folder_count": 2
+    }
+  ]
+}

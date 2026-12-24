@@ -1,0 +1,102 @@
+{
+  "version": "3",
+  "packages": {
+    "specifiers": {
+      "jsr:@hono/hono@^4.7.0": "jsr:@hono/hono@4.13.28",
+      "jsr:@std/assert@^1.0.10": "jsr:@std/assert@1.0.19",
+      "jsr:@std/internal@^1.0.12": "jsr:@std/internal@1.0.14",
+      "npm:@neondatabase/serverless@^0.10.4": "npm:@neondatabase/serverless@0.10.4"
+    },
+    "jsr": {
+      "@hono/hono@4.13.28": {
+        "integrity": "3899012cb785ca0eaa6c6967ef1890375d6445b1093a2664e4e1a74d4be0c3de"
+      },
+      "@std/assert@1.0.19": {
+        "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
+        "dependencies": [
+          "jsr:@std/internal@^1.0.12"
+        ]
+      },
+      "@std/internal@1.0.14": {
+        "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
+      }
+    },
+    "npm": {
+      "@neondatabase/serverless@0.10.4": {
+        "integrity": "sha512-2nZuh3VUO9voBauuh+IGYRhGU/MskWHt1IuZvHcJw6GLjDgtqj/KViKo7SIrLdGLdot7vFbiRRw+BgEy3wT9HA==",
+        "dependencies": {
+          "@types/pg": "@types/pg@8.11.6"
+        }
+      },
+      "@types/node@18.16.19": {
+        "integrity": "sha512-IXl7o+R9iti9eBW4Wg2hx1xQDig183jj7YLn8F7udNceyfkbn1ZxmzZXuak20gR40D7pIkIY1kYGx5VIGbaHKA==",
+        "dependencies": {}
+      },
+      "@types/pg@8.11.6": {
+        "integrity": "sha512-/2WmmBXHLsfRqzfHW7BNZ8SbYzE8OSk7i3WjFYvfgRHj7S1xj+16Je5fUKv3lVdVzk/zn9TXOqf+avFCFIE0yQ==",
+        "dependencies": {
+          "@types/node": "@types/node@18.16.19",
+          "pg-protocol": "pg-protocol@1.16.1",
+          "pg-types": "pg-types@4.1.0"
+        }
+      },
+      "obuf@1.1.2": {
+        "integrity": "sha512-PX1wu0AmAdPqOL1mWhqmlOd8kOIZQwGZw6rh7uby9fTc5lhaOWFLX3I6R1hrF9k3zUY40e6igsLGkDXK92LJNg==",
+        "dependencies": {}
+      },
+      "pg-int8@1.0.1": {
+        "integrity": "sha512-WCtabS6t3c8SkpDBUlb1kjOs7l66xsGdKpIPZsg4wR+B3+u9UAum2odSsF9tnvxg80h4ZxLWMy4pRjOsFIqQpw==",
+        "dependencies": {}
+      },
+      "pg-numeric@1.0.2": {
+        "integrity": "sha512-BM/Thnrw5jm2kKLE5uJkXqqExRUY/toLHda65XgFTBTFYZyopbKjBe29Ii3RbkvlsMoFwD+tHeGaCjjv0gHlyw==",
+        "dependencies": {}
+      },
+      "pg-protocol@1.16.1": {
+        "integrity": "sha512-p9VOFMiHB/ZbJATetbg+99PxssTVSQRnyuPSQ67mN1+1KBOjZaZ83ZQzltnxPhJwSsC3nwVjJ10DVJlerbFzLg==",
+        "dependencies": {}
+      },
+      "pg-types@4.1.0": {
+        "integrity": "sha512-o2XFanIMy/3+mThw69O8d4n1E5zsLhdO+OPqswezu7Z5ekP4hYDqlDjlmOpYMbzY2Br0ufCwJLdDIXeNVwcWFg==",
+        "dependencies": {
+          "pg-int8": "pg-int8@1.0.1",
+          "pg-numeric": "pg-numeric@1.0.2",
+          "postgres-array": "postgres-array@3.0.4",
+          "postgres-bytea": "postgres-bytea@3.0.1",
+          "postgres-date": "postgres-date@2.1.2",
+          "postgres-interval": "postgres-interval@3.0.0",
+          "postgres-range": "postgres-range@1.1.4"
+        }
+      },
+      "postgres-array@3.0.4": {
+        "integrity": "sha512-nAUSGfSDGOaOAEGwqsRY27GPOea7CNipJPOA7lPbdEpx5Kg3qzdP0AaWC5MlhTWV9s4hFX39nomVZ+C4tnGOJQ==",
+        "dependencies": {}
+      },
+      "postgres-bytea@3.0.1": {
+        "integrity": "sha512-AhYvwifsYVU4KFYEHKnbbB2stg6NZKpuT5TmZGe0BeLT3V8YssRWR1GKKey0aTNKE5MvV5MMIjVRZUhDjP9tXg==",
+        "dependencies": {
+          "obuf": "obuf@1.1.2"
+        }
+      },
+      "postgres-date@2.1.2": {
+        "integrity": "sha512-uwLWd/RILuKPu8mGkz2YkRHP94mGbv6QEoeg91iPvoeNUsEq9278JUOA2XT/+pyv7yx96DGqmxexVj8W7QCAwg==",
+        "dependencies": {}
+      },
+      "postgres-interval@3.0.0": {
+        "integrity": "sha512-BSNDnbyZCXSxgA+1f5UU2GmwhoI0aU5yMxRGO8CdFEcY2BQF9xm/7MqKnYoM1nJDk8nONNWDk9WeSmePFhQdlw==",
+        "dependencies": {}
+      },
+      "postgres-range@1.1.4": {
+        "integrity": "sha512-i/hbxIE9803Alj/6ytL7UHQxRvZkI9O4Sy+J3HGc4F4oo/2eQAjTSNJ0bfxyse3bH0nuVesCk+3IRLaMtG3H6w==",
+        "dependencies": {}
+      }
+    }
+  },
+  "remote": {},
+  "workspace": {
+    "dependencies": [
+      "jsr:@hono/hono@^4.7.0",
+      "npm:@neondatabase/serverless@^0.10.4"
+    ]
+  }
+}

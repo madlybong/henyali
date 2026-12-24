@@ -1,0 +1,38 @@
+# Build directories
+/build/
+/out/
+/vcpkg_installed/
+/.cache/
+
+# Frontend & Docs Site
+/web/node_modules/
+/web/dist/
+/web/.vite/
+/site/node_modules/
+/site/.vitepress/dist/
+/site/.vitepress/cache/
+*.tsbuildinfo
+*.zip
+/dist-release/
+
+# Local secrets & vault artifacts (ZERO-SECRET HYGIENE)
+*.enc
+*.enc.bak
+*.enc.tmp*
+*.dpapi
+*.key
+*.pem
+oauth_config.json
+owner_sub.json
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+/.vs/
+/.vscode/
+*.user
+*.suo
+*.log
+.DS_Store
+Thumbs.db

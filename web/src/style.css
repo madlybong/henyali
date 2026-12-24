@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: var(--surface-base);
+  --color-bg-panel: var(--surface-panel);
+  --color-bg-elevated: var(--surface-elevated);
+  --color-bg-hover: var(--surface-hover);
+  --color-bg-active: var(--surface-active);
+  --color-border-subtle: var(--border-color);
+  --color-border-strong: var(--border-strong-color);
+  --color-text-primary: var(--fg-primary);
+  --color-text-secondary: var(--fg-secondary);
+  --color-text-muted: var(--fg-muted);
+  --color-accent: #10b981;
+  --color-accent-hover: #059669;
+  --color-accent-soft: rgba(16, 185, 129, 0.13);
+  --color-danger: #ef4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.12);
+  --color-warning: #d97706;
+  --color-warning-soft: rgba(245, 158, 11, 0.14);
+  --color-info: #3b82f6;
+  --color-info-soft: rgba(59, 130, 246, 0.12);
+  --font-sans: "Inter", "Segoe UI Variable Text", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Warm Ivory Studio — Light Mode */
+:root {
+  --surface-base: #faf9f7;
+  --surface-panel: #ffffff;
+  --surface-elevated: #f3f1ed;
+  --surface-hover: #eae7e0;
+  --surface-active: rgba(16, 185, 129, 0.11);
+  --border-color: #e6e2da;
+  --border-strong-color: #d4cec3;
+  --fg-primary: #18181b;
+  --fg-secondary: #52525b;
+  --fg-muted: #71717a;
+  color-scheme: light;
+}
+
+/* Calm Obsidian Studio — Dark Mode */
+.dark {
+  --surface-base: #111317;
+  --surface-panel: #16191f;
+  --surface-elevated: #1e222a;
+  --surface-hover: #262b35;
+  --surface-active: rgba(16, 185, 129, 0.13);
+  --border-color: #252a34;
+  --border-strong-color: #343b48;
+  --fg-primary: #eceff4;
+  --fg-secondary: #a0a8b7;
+  --fg-muted: #6c7484;
+  color-scheme: dark;
+}
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong-color);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-muted);
+}
+
+/* Gentle prose feel inside page canvas */
+textarea.page-block-input {
+  field-sizing: content;
+  min-height: 1.65rem;
+}
+
+/* Markdown preview styles */
+.henyali-markdown h1 { font-size: 1.5rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+.henyali-markdown h2 { font-size: 1.25rem; font-weight: 600; margin: 0.9rem 0 0.45rem; }
+.henyali-markdown h3 { font-size: 1.05rem; font-weight: 600; margin: 0.75rem 0 0.35rem; }
+.henyali-markdown p { margin: 0.45rem 0; line-height: 1.65; }
+.henyali-markdown ul, .henyali-markdown ol { margin: 0.45rem 0; padding-left: 1.5rem; }
+.henyali-markdown li { margin: 0.2rem 0; list-style: disc; }
+.henyali-markdown ol li { list-style: decimal; }
+.henyali-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 0.1rem 0.35rem;
+}
+.henyali-markdown pre {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+}
+.henyali-markdown pre code {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+.henyali-markdown a { color: var(--color-accent); text-decoration: underline; }

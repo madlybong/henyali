@@ -1,0 +1,8 @@
+# Replace vault.yourdomain.com with your actual HTTPS domain.
+# Caddy automatically provisions and renews Let's Encrypt TLS 1.3 certificates.
+vault.yourdomain.com {
+    reverse_proxy 127.0.0.1:8440 {
+        header_up X-Forwarded-Proto {scheme}
+    }
+    encode zstd gzip
+}

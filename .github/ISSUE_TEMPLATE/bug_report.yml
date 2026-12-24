@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a bug in Henyali Desktop, Server, Web Vault, or Cloud Auth Broker
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real passwords, API keys, recovery keys, OAuth secrets, or `.enc` vault files into public issues.**
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Windows Desktop (henyali-desktop.exe)
+        - Web UI / Emergency Web Vault
+        - Cloud Auth Broker (apps/cloud-auth)
+        - Linux Server (henyali-server)
+        - Core Library / Cryptography
+        - Documentation / Website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: v0.2.0-beta.1
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open Henyali Desktop...
+        2. Click...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true

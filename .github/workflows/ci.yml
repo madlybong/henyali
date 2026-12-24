@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web-and-parity:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile || bun install
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+
+  docs-site:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install
+      - run: bun run docs:build
+
+  cloud-auth-deno:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/cloud-auth
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno task check
+      - run: deno task test
+
+  cpp-windows-msvc:
+    needs: web-and-parity
+    runs-on: windows-2022
+    env:
+      VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: cd web && bun install && bun run build
+      - uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: f993fc42532591aeb07328bbe0add868b0629d0f
+      - run: cmake --preset windows-msvc-release -DCMAKE_TOOLCHAIN_FILE="${{ env.VCPKG_ROOT }}/scripts/buildsystems/vcpkg.cmake" -DCMAKE_CXX_COMPILER=cl
+      - run: cmake --build --preset windows-msvc-release
+      - run: ctest --preset windows-msvc-release --output-on-failure
+
+  cpp-linux-debian:
+    needs: web-and-parity
+    runs-on: ubuntu-24.04
+    env:
+      VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build pkg-config curl zip unzip tar perl autoconf automake libtool
+      - uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: f993fc42532591aeb07328bbe0add868b0629d0f
+      - run: cmake --preset linux-gcc-release
+      - run: cmake --build --preset linux-gcc-release
+      - run: ctest --preset linux-gcc-release --output-on-failure
+      - run: cd build/linux-gcc-release && cpack -G DEB
+
+  cpp-linux-sanitizers:
+    needs: web-and-parity
+    runs-on: ubuntu-24.04
+    env:
+      VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang ninja-build pkg-config curl zip unzip tar perl autoconf automake libtool
+      - uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgGitCommitId: f993fc42532591aeb07328bbe0add868b0629d0f
+      - run: cmake --preset linux-clang-asan-ubsan
+      - run: cmake --build --preset linux-clang-asan-ubsan
+      - run: ctest --preset linux-clang-asan-ubsan --output-on-failure

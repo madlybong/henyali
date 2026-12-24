@@ -1,0 +1,23 @@
+services:
+  henyali:
+    build:
+      context: ../..
+      dockerfile: packaging/docker/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:8440:8440"
+    volumes:
+      - henyali_data:/var/lib/henyali
+    environment:
+      HENYALI_PUBLIC_URL: "https://vault.yourdomain.com"
+      HENYALI_OWNER_GOOGLE_EMAIL: "you@gmail.com"
+      HENYALI_GOOGLE_CLIENT_ID: "${HENYALI_GOOGLE_CLIENT_ID}"
+      HENYALI_GOOGLE_CLIENT_SECRET: "${HENYALI_GOOGLE_CLIENT_SECRET}"
+
+volumes:
+  henyali_data:

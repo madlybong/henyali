@@ -1,0 +1,43 @@
+[Unit]
+Description=Henyali Enterprise Zero-Knowledge Vault Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=henyali
+Group=henyali
+ExecStart=/usr/bin/henyali-server --host 127.0.0.1 --port 8440 --data-dir /var/lib/henyali --web-root /usr/share/henyali/web
+Restart=on-failure
+RestartSec=5s
+
+# Environment config (set HENYALI_PUBLIC_URL and HENYALI_OWNER_GOOGLE_EMAIL in /etc/henyali/henyali.env)
+EnvironmentFile=-/etc/henyali/henyali.env
+
+# Encrypted Google OAuth credentials (create via: systemd-creds encrypt oauth.json /etc/henyali/oauth_secrets.cred)
+# LoadCredentialEncrypted=oauth_secrets:/etc/henyali/oauth_secrets.cred
+
+# Security & Enterprise Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitCORE=0
+UMask=0077
+ReadWritePaths=/var/lib/henyali
+
+[Install]
+WantedBy=multi-user.target

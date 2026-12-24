@@ -1,0 +1,43 @@
+{
+  "name": "henyali-web",
+  "private": true,
+  "version": "0.2.0-beta.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@codemirror/lang-json": "^6.0.1",
+    "@codemirror/lang-markdown": "^6.3.1",
+    "@codemirror/lang-yaml": "^6.1.1",
+    "@codemirror/language": "^6.10.8",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@codemirror/view": "^6.36.4",
+    "@tailwindcss/vite": "^4.1.0",
+    "codemirror": "^6.0.1",
+    "dompurify": "^3.2.4",
+    "hash-wasm": "^4.12.0",
+    "lucide-vue-next": "^0.487.0",
+    "marked": "^15.0.7",
+    "pinia": "^3.0.1",
+    "reka-ui": "^2.2.0",
+    "tailwindcss": "^4.1.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/dompurify": "^3.2.0",
+    "@types/node": "^22.13.0",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.3",
+    "vitest": "^3.0.9",
+    "vue-tsc": "^2.2.8"
+  }
+}
