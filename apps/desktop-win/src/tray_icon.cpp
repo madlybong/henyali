@@ -1,4 +1,5 @@
 #include "tray_icon.hpp"
+#include "resource.h"
 
 #include <algorithm>
 #include <cwchar>
@@ -33,12 +34,29 @@ TrayIcon::TrayIcon(HWND hwnd) : hwnd_(hwnd) {
     nid_.uID = 1;
     nid_.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
     nid_.uCallbackMessage = WM_HENYALI_TRAY;
-    nid_.hIcon = LoadIconW(nullptr, IDI_SHIELD);
-    copy_trunc_wide(nid_.szTip, ARRAYSIZE(nid_.szTip), L"Henyali — Zero-Knowledge Vault");
+    icon_ = static_cast<HICON>(LoadImageW(
+        GetModuleHandleW(nullptr),
+        MAKEINTRESOURCEW(IDI_HENYALI_ICON),
+        IMAGE_ICON,
+        GetSystemMetrics(SM_CXSMICON),
+        GetSystemMetrics(SM_CYSMICON),
+        LR_DEFAULTCOLOR));
+    if (icon_ != nullptr) {
+        owns_icon_ = true;
+        nid_.hIcon = icon_;
+    } else {
+        nid_.hIcon = LoadIconW(nullptr, IDI_SHIELD);
+    }
+    copy_trunc_wide(nid_.szTip, ARRAYSIZE(nid_.szTip), L"Henyali: Zero-Knowledge Vault");
 }
 
 TrayIcon::~TrayIcon() {
     remove();
+    if (owns_icon_ && icon_ != nullptr) {
+        DestroyIcon(icon_);
+        icon_ = nullptr;
+        owns_icon_ = false;
+    }
 }
 
 void TrayIcon::show() {

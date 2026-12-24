@@ -1,6 +1,6 @@
 /* Henyali Apple Pro Design System
  * Dark default (#0a0a0c) + Studio Light (#fbfbfd)
- * Single locked accent: Apple System Blue (#2997ff dark / #0066cc light)
+ * Single locked accent: 2026 Lacquered Editorial Crimson (#c8102e fill, #f43f5e dark / #be123c light)
  */
 
 :root {
@@ -18,16 +18,16 @@
   --hy-text-2: #515154;
   --hy-text-3: #6e6e73;
 
-  --hy-accent: #0066cc;
-  --hy-accent-hover: #0055b3;
-  --hy-accent-fill: #0071e3;
-  --hy-accent-fill-hover: #0077ed;
-  --hy-accent-soft: rgba(0, 102, 204, 0.09);
-  --hy-accent-ring: rgba(0, 102, 204, 0.35);
+  --hy-accent: #be123c;
+  --hy-accent-hover: #9f1239;
+  --hy-accent-fill: #c8102e;
+  --hy-accent-fill-hover: #a80d26;
+  --hy-accent-soft: rgba(190, 18, 60, 0.08);
+  --hy-accent-ring: rgba(190, 18, 60, 0.34);
 
   --hy-ok: #1a7f37;
   --hy-warn: #b25000;
-  --hy-danger: #d1242f;
+  --hy-danger: #d92d20;
 
   --hy-nav-bg: rgba(251, 251, 253, 0.78);
   --hy-nav-height: 56px;
@@ -73,16 +73,16 @@
   --hy-text-2: #a1a1a6;
   --hy-text-3: #86868b;
 
-  --hy-accent: #2997ff;
-  --hy-accent-hover: #4aa8ff;
-  --hy-accent-fill: #0071e3;
-  --hy-accent-fill-hover: #0a84ff;
-  --hy-accent-soft: rgba(41, 151, 255, 0.12);
-  --hy-accent-ring: rgba(41, 151, 255, 0.42);
+  --hy-accent: #f43f5e;
+  --hy-accent-hover: #fb7185;
+  --hy-accent-fill: #c8102e;
+  --hy-accent-fill-hover: #dc143c;
+  --hy-accent-soft: rgba(244, 63, 94, 0.13);
+  --hy-accent-ring: rgba(244, 63, 94, 0.42);
 
   --hy-ok: #30d158;
   --hy-warn: #ff9f0a;
-  --hy-danger: #ff453a;
+  --hy-danger: #ff5a5f;
 
   --hy-nav-bg: rgba(10, 10, 12, 0.72);
 }

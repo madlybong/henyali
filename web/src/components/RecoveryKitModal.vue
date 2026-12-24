@@ -177,7 +177,7 @@ async function confirmSaved(): Promise<void> {
           <button
             type="button"
             :disabled="!acknowledged"
-            class="rounded-xl bg-accent px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+            class="rounded-xl bg-accent-fill px-5 py-2 text-sm font-semibold text-white transition hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
             @click="confirmSaved"
           >
             Open My Workspace

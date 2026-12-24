@@ -14,7 +14,6 @@ import {
   Plus,
   Search,
   Settings,
-  ShieldCheck,
   Star,
   Sun,
   Tag,
@@ -31,6 +30,7 @@ import SettingsModal from '@/components/SettingsModal.vue'
 import ShortcutsModal from '@/components/ShortcutsModal.vue'
 import SyncStatusPopover from '@/components/SyncStatusPopover.vue'
 import AccountSecurityView from '@/views/AccountSecurityView.vue'
+import HenyaliLogo from '@/components/HenyaliLogo.vue'
 import { countItemSecrets, getItemPreviewText } from '@/model/vaultDocument'
 import { useUiStore } from '@/stores/uiStore'
 import { useVaultStore } from '@/stores/vaultStore'
@@ -202,7 +202,7 @@ function formatRelativeDate(iso: string): string {
     <!-- Gentle Loading State -->
     <div v-if="!vault.initialized" class="flex h-full items-center justify-center">
       <div class="flex items-center gap-2.5 text-sm text-text-secondary">
-        <ShieldCheck class="h-5 w-5 animate-pulse text-accent" />
+        <HenyaliLogo variant="squircle" :size="22" class="animate-pulse" />
         Opening Henyali...
       </div>
     </div>
@@ -215,9 +215,7 @@ function formatRelativeDate(iso: string): string {
       <!-- Left Navigation Sidebar -->
       <aside class="flex w-60 shrink-0 flex-col border-r border-border-subtle bg-bg-panel">
         <div class="flex items-center gap-2.5 px-4 py-3.5">
-          <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft text-accent">
-            <ShieldCheck class="h-4 w-4" />
-          </div>
+          <HenyaliLogo variant="squircle" :size="26" />
           <span class="flex-1 truncate text-sm font-semibold tracking-tight">Henyali</span>
           <button
             type="button"
@@ -252,7 +250,7 @@ function formatRelativeDate(iso: string): string {
 
           <button
             type="button"
-            class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-xs font-semibold text-slate-950 transition hover:bg-accent-hover cursor-pointer"
+            class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-accent-fill px-3 py-2 text-xs font-semibold text-white transition hover:bg-accent-fill-hover cursor-pointer"
             @click="vault.createPage('blank')"
           >
             <Plus class="h-4 w-4" />
@@ -330,7 +328,7 @@ function formatRelativeDate(iso: string): string {
               />
               <button
                 type="button"
-                class="rounded-lg bg-accent px-2 text-[10px] font-semibold text-slate-950 cursor-pointer"
+                class="rounded-lg bg-accent-fill px-2 text-[10px] font-semibold text-white cursor-pointer"
                 @click="submitNewFolder"
               >
                 Add

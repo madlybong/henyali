@@ -249,11 +249,11 @@ export function createAuthRoutes(
       const selfHostUrl = `${config.docsBaseUrl}/guide/self-hosting`
       return c.html(
         `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
-          `<title>Private Instance — Henyali</title>` +
-          `<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#111317;color:#eceef2;padding:24px}` +
-          `.card{max-width:460px;background:#181b21;border:1px solid #2c313c;border-radius:16px;padding:32px;text-align:center}` +
-          `h1{margin:0 0 12px;font-size:22px}p{color:#9aa3b2;font-size:14px;line-height:1.6}` +
-          `a{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:10px;background:#3ecf8e;color:#071b12;font-weight:600;text-decoration:none;font-size:14px}</style>` +
+          `<title>Private Instance: Henyali</title>` +
+          `<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#0a0a0c;color:#f5f5f7;padding:24px}` +
+          `.card{max-width:460px;background:#141417;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:32px;text-align:center}` +
+          `h1{margin:0 0 12px;font-size:22px}p{color:#a1a1a6;font-size:14px;line-height:1.6}` +
+          `a{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:10px;background:#c8102e;color:#ffffff;font-weight:600;text-decoration:none;font-size:14px}</style>` +
           `</head><body><div class="card"><h1>Private Invite-Only Instance</h1>` +
           `<p>This Henyali server does not accept public registrations. No account or data was stored.</p>` +
           `<p>Henyali (হেঁয়ালি) is 100% free and open source under Apache-2.0 — you can self-host your own instance for free in minutes.</p>` +

@@ -100,5 +100,5 @@ export function scorePassphraseStrength(value: string): {
   if (/[^A-Za-z0-9]/.test(value)) score++
   if (score <= 2) return { label: 'Weak', hint: 'Try adding a few more words or numbers.', color: 'bg-danger', pct: 28 }
   if (score <= 4) return { label: 'Good', hint: 'Solid everyday protection.', color: 'bg-warning', pct: 65 }
-  return { label: 'Strong', hint: 'Excellent — very hard to guess.', color: 'bg-accent', pct: 100 }
+  return { label: 'Strong', hint: 'Excellent — very hard to guess.', color: 'bg-ok', pct: 100 }
 }

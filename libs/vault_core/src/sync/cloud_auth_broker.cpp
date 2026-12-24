@@ -210,10 +210,10 @@ std::optional<CloudBrokerLoginOutcome> CloudAuthBrokerClient::run_desktop_broker
         } else {
             res.status = 200;
             res.set_content(
-                "<!doctype html><html><body style='font-family:system-ui;background:#111317;color:#eceef2;"
+                "<!doctype html><html><body style='font-family:system-ui;background:#0a0a0c;color:#f5f5f7;"
                 "display:grid;place-items:center;height:100vh;margin:0'><div style='text-align:center'>"
-                "<h2 style='color:#3ecf8e'>You're signed in to Henyali</h2>"
-                "<p style='color:#9aa3b2'>You can close this browser tab and return to the desktop app.</p>"
+                "<h2 style='color:#f43f5e'>You're signed in to Henyali</h2>"
+                "<p style='color:#a1a1a6'>You can close this browser tab and return to the desktop app.</p>"
                 "</div></body></html>",
                 "text/html; charset=utf-8");
         }

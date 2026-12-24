@@ -18,7 +18,7 @@ let observer: IntersectionObserver | null = null
 
 const metrics = [
   {
-    value: '945 KB',
+    value: '991 KB',
     label: 'Native Windows C++20 executable (henyali-desktop.exe)',
   },
   {
@@ -39,7 +39,7 @@ const runModes = [
   {
     icon: IconDeviceDesktop,
     title: 'Offline Windows Desktop',
-    meta: '945 KB exe, 5.6 MB portable ZIP',
+    meta: '991 KB exe, 5.6 MB portable ZIP',
     body: 'Extract and launch with no installer and no account required. Vaults stay in %LOCALAPPDATA%\\Henyali\\vault.v1.enc with Win+V clipboard history exclusion.',
     href: '/download',
     cta: 'Download beta',
@@ -313,7 +313,17 @@ onBeforeUnmount(() => {
       <div class="hy-container">
         <div class="hy-origin-grid">
           <div class="hy-origin">
-            <div class="hy-origin__glyph" lang="bn">হেঁয়ালি</div>
+            <div class="hy-origin__brand">
+              <img
+                :src="withBase('/logo-mark.svg')"
+                alt=""
+                width="36"
+                height="36"
+                class="hy-origin__mark"
+                aria-hidden="true"
+              />
+              <div class="hy-origin__glyph" lang="bn">হেঁয়ালি</div>
+            </div>
             <h2>Named after the Bengali word for cipher.</h2>
             <p>
               Pronounced <em>hen-ya-li</em>, the word carries the meaning of a riddle kept strictly between those who hold the key.
@@ -763,11 +773,25 @@ onBeforeUnmount(() => {
   border-top: 1px solid var(--hy-hairline);
 }
 
+.hy-origin__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hy-origin__mark {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
 .hy-origin__glyph {
   font-size: 2rem;
   font-weight: 600;
   color: var(--hy-accent);
-  margin-bottom: 10px;
+  line-height: 1;
 }
 
 .hy-origin h2 {

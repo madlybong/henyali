@@ -7,7 +7,7 @@ Henyali is open-source beta software under Apache-2.0. Portable Windows builds a
 ## 1. Extract and Launch Henyali Desktop (Windows 10 and 11 x64)
 
 1. Download `henyali-0.2.0-windows-x64.zip` (**5.6 MB**) and `SHA256SUMS.txt` from the [Download](/download) page.
-2. Verify the SHA-256 hash in PowerShell, extract the ZIP to any folder (no administrator privileges required), and run `henyali-desktop.exe` (**945 KB**).
+2. Verify the SHA-256 hash in PowerShell, extract the ZIP to any folder (no administrator privileges required), and run `henyali-desktop.exe` (**991 KB**).
 
 Opening `henyali-desktop.exe` a second time brings the existing running window to the foreground instead of spawning a duplicate tray icon.
 

@@ -202,7 +202,7 @@ async function handleImport(ev: Event): Promise<void> {
               <button
                 v-else
                 type="button"
-                class="rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-accent-hover cursor-pointer"
+                class="rounded-lg bg-accent-fill px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
                 @click="handleConnectGoogle"
               >
                 Connect
@@ -351,7 +351,7 @@ async function handleImport(ev: Event): Promise<void> {
               <div class="flex items-center justify-between">
                 <button
                   type="button"
-                  class="rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-accent-hover cursor-pointer"
+                  class="rounded-lg bg-accent-fill px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
                   @click="saveHotkeys"
                 >
                   Apply Shortcuts
@@ -402,7 +402,7 @@ async function handleImport(ev: Event): Promise<void> {
             </div>
             <button
               type="button"
-              class="rounded-lg bg-accent px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-accent-hover cursor-pointer"
+              class="rounded-lg bg-accent-fill px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
               @click="handleRotatePassword"
             >
               Update Passphrase
@@ -502,7 +502,7 @@ async function handleImport(ev: Event): Promise<void> {
               />
               <button
                 type="button"
-                class="rounded-lg bg-accent px-3 py-1.5 font-semibold text-slate-950 hover:bg-accent-hover cursor-pointer"
+                class="rounded-lg bg-accent-fill px-3 py-1.5 font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
                 @click="saveBrokerUrl"
               >
                 Save

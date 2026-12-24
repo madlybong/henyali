@@ -10,9 +10,9 @@ Windows beta builds are currently unsigned while code-signing is funded through 
 
 | Artifact | Measured Size | Contents |
 | :--- | :--- | :--- |
-| `henyali-desktop.exe` | **945 KB** (967,680 bytes) | Native C++20 Win32 and WebView2 host |
+| `henyali-desktop.exe` | **991 KB** (1,014,784 bytes) | Native C++20 Win32 and WebView2 host |
 | `henyali-server.exe` | **627 KB** (642,048 bytes) | Standalone C++20 server binary |
-| `henyali-0.2.0-windows-x64.zip` | **5.6 MB** (5,835,299 bytes) | Portable bundle: executables, OpenSSL 3 (`libcrypto-3-x64.dll`), `libcurl.dll`, `WebView2Loader.dll`, `spdlog.dll`, `fmt.dll`, `zlib1.dll`, and compiled Vue 3 UI |
+| `henyali-0.2.0-windows-x64.zip` | **5.6 MB** (5,892,433 bytes) | Portable bundle: executables, OpenSSL 3 (`libcrypto-3-x64.dll`), `libcurl.dll`, `WebView2Loader.dll`, `spdlog.dll`, `fmt.dll`, `zlib1.dll`, and compiled Vue 3 UI |
 
 ## Windows 10 and 11 (x64 Portable)
 

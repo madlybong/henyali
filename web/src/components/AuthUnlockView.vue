@@ -8,10 +8,10 @@ import {
   KeyRound,
   Loader2,
   Moon,
-  ShieldCheck,
   Sun,
 } from 'lucide-vue-next'
 import { useVaultStore } from '@/stores/vaultStore'
+import HenyaliLogo from '@/components/HenyaliLogo.vue'
 import { useUiStore } from '@/stores/uiStore'
 import { scorePassphraseStrength } from '@/utils/passwordGenerator'
 
@@ -161,8 +161,8 @@ async function restoreLatestFromDrive(): Promise<void> {
     <div class="w-full max-w-[420px] rounded-2xl border border-border-subtle bg-bg-panel p-8 shadow-xl">
       <!-- Calm Brand Header -->
       <div class="mb-7 text-center">
-        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-          <ShieldCheck class="h-6 w-6" />
+        <div class="mx-auto mb-3 flex justify-center">
+          <HenyaliLogo variant="squircle" :size="52" />
         </div>
         <h1 class="text-2xl font-semibold tracking-tight text-text-primary">Henyali</h1>
         <p class="mt-1 text-sm text-text-secondary">
@@ -193,7 +193,7 @@ async function restoreLatestFromDrive(): Promise<void> {
         <button
           type="button"
           :disabled="vault.busy"
-          class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover disabled:opacity-50 cursor-pointer"
+          class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-accent-fill px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent-fill-hover disabled:opacity-50 cursor-pointer"
           @click="beginGoogleSignIn"
         >
           <Cloud class="h-4 w-4" />
@@ -209,7 +209,7 @@ async function restoreLatestFromDrive(): Promise<void> {
         <button
           type="button"
           :disabled="restoring"
-          class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover disabled:opacity-50 cursor-pointer"
+          class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-accent-fill px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent-fill-hover disabled:opacity-50 cursor-pointer"
           @click="beginGoogleSignIn"
         >
           <Cloud class="h-4 w-4" />
@@ -293,7 +293,7 @@ async function restoreLatestFromDrive(): Promise<void> {
           <button
             type="submit"
             :disabled="vault.busy || !passphrase"
-            class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover disabled:opacity-50 cursor-pointer"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-fill-hover disabled:opacity-50 cursor-pointer"
           >
             <Loader2 v-if="vault.busy" class="h-4 w-4 animate-spin" />
             <span>{{ vault.busy ? 'Unlocking...' : 'Unlock Henyali' }}</span>
@@ -341,7 +341,7 @@ async function restoreLatestFromDrive(): Promise<void> {
           <button
             type="submit"
             :disabled="vault.busy || !recoveryInput.trim()"
-            class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover disabled:opacity-50 cursor-pointer"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-fill-hover disabled:opacity-50 cursor-pointer"
           >
             <KeyRound class="h-4 w-4" />
             {{ vault.busy ? 'Checking Recovery Card...' : 'Unlock with Recovery Card' }}
@@ -422,7 +422,7 @@ async function restoreLatestFromDrive(): Promise<void> {
           <button
             type="submit"
             :disabled="vault.busy || !passphrase"
-            class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover disabled:opacity-50 cursor-pointer"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-fill-hover disabled:opacity-50 cursor-pointer"
           >
             <Loader2 v-if="vault.busy" class="h-4 w-4 animate-spin" />
             <span>{{ vault.busy ? 'Creating your private vault...' : 'Create My Vault' }}</span>

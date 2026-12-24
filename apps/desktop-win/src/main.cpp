@@ -1,6 +1,7 @@
 #include "desktop_prefs.hpp"
 #include "hotkey_manager.hpp"
 #include "ipc_dispatcher.hpp"
+#include "resource.h"
 #include "tray_icon.hpp"
 #include "webview_host.hpp"
 
@@ -310,8 +311,23 @@ int APIENTRY wWinMain(HINSTANCE hinstance, HINSTANCE, LPWSTR cmd_line, int ncmd_
     wc.lpfnWndProc = wnd_proc;
     wc.hInstance = hinstance;
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
-    wc.hIcon = LoadIconW(nullptr, IDI_SHIELD);
-    wc.hbrBackground = CreateSolidBrush(initial_dark ? RGB(17, 19, 23) : RGB(250, 249, 247));
+    HICON large_icon = static_cast<HICON>(LoadImageW(
+        hinstance,
+        MAKEINTRESOURCEW(IDI_HENYALI_ICON),
+        IMAGE_ICON,
+        GetSystemMetrics(SM_CXICON),
+        GetSystemMetrics(SM_CYICON),
+        LR_DEFAULTCOLOR));
+    HICON small_icon = static_cast<HICON>(LoadImageW(
+        hinstance,
+        MAKEINTRESOURCEW(IDI_HENYALI_ICON),
+        IMAGE_ICON,
+        GetSystemMetrics(SM_CXSMICON),
+        GetSystemMetrics(SM_CYSMICON),
+        LR_DEFAULTCOLOR));
+    wc.hIcon = large_icon != nullptr ? large_icon : LoadIconW(nullptr, IDI_SHIELD);
+    wc.hIconSm = small_icon != nullptr ? small_icon : wc.hIcon;
+    wc.hbrBackground = CreateSolidBrush(initial_dark ? RGB(10, 10, 12) : RGB(251, 251, 253));
     wc.lpszClassName = L"HenyaliDesktopWindow";
     RegisterClassExW(&wc);
 

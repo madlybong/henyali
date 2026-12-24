@@ -53,6 +53,8 @@ private:
 
     HWND hwnd_;
     bool added_ = false;
+    bool owns_icon_ = false;
+    HICON icon_ = nullptr;
     NOTIFYICONDATAW nid_{};
     TrayStatusInfo status_;
     std::string last_notification_action_ = "focus_window";

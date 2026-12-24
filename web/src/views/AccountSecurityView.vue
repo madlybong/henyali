@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import HenyaliLogo from '@/components/HenyaliLogo.vue'
 import {
   AlertTriangle,
   ArrowRight,
@@ -10,7 +11,6 @@ import {
   LogOut,
   Monitor,
   ShieldAlert,
-  ShieldCheck,
   Trash2,
 } from 'lucide-vue-next'
 
@@ -202,16 +202,14 @@ function formatEventLabel(ev: string): string {
     <header class="border-b border-border-subtle bg-bg-panel">
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
         <a href="/" class="flex items-center gap-2.5 text-sm font-semibold text-text-primary">
-          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft text-accent">
-            <ShieldCheck class="h-4 w-4" />
-          </div>
+          <HenyaliLogo variant="squircle" :size="30" />
           Henyali Security Portal
         </a>
         <div v-if="authenticated" class="flex items-center gap-3 text-xs">
           <span class="hidden text-text-secondary sm:inline">{{ user?.email }}</span>
           <a
             href="/vault"
-            class="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 font-semibold text-slate-950 transition hover:bg-accent-hover"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-3 py-1.5 font-semibold text-white transition hover:bg-accent-fill-hover"
           >
             Open Web Vault
             <ArrowRight class="h-3.5 w-3.5" />
@@ -234,8 +232,8 @@ function formatEventLabel(ev: string): string {
       </div>
 
       <div v-else-if="!authenticated" class="mx-auto max-w-md rounded-2xl border border-border-subtle bg-bg-panel p-8 text-center">
-        <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-          <ShieldCheck class="h-6 w-6" />
+        <div class="mx-auto mb-4 flex justify-center">
+          <HenyaliLogo variant="squircle" :size="52" />
         </div>
         <h1 class="text-xl font-semibold">Sign in to Manage Security</h1>
         <p class="mt-2 text-sm text-text-secondary">
@@ -243,7 +241,7 @@ function formatEventLabel(ev: string): string {
         </p>
         <a
           href="/auth/google/start?next=/account"
-          class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover"
+          class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-accent-fill px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent-fill-hover"
         >
           <Cloud class="h-4 w-4" />
           Continue with Google
@@ -383,7 +381,7 @@ function formatEventLabel(ev: string): string {
               />
               <button
                 type="button"
-                class="rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-accent-hover cursor-pointer"
+                class="rounded-xl bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
                 @click="saveRecoveryEmail"
               >
                 Save

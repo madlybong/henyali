@@ -6,6 +6,7 @@ add_executable(henyali-desktop WIN32
     src/ipc_dispatcher.cpp
     src/webview_host.cpp
     src/tray_icon.cpp
+    src/app.rc
     src/app.manifest
 )
 

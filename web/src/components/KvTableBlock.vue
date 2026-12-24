@@ -193,7 +193,7 @@ function importEnv(): void {
         </button>
         <button
           type="button"
-          class="rounded-md bg-accent px-3 py-1 text-xs font-semibold text-slate-950 hover:bg-accent-hover cursor-pointer"
+          class="rounded-md bg-accent-fill px-3 py-1 text-xs font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
           @click="importEnv"
         >
           Append Rows

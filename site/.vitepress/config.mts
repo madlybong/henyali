@@ -4,7 +4,7 @@ export default defineConfig({
   base: '/henyali/',
   title: 'Henyali',
   description:
-    'Henyali (হেঁয়ালি): Open-source zero-knowledge encrypted workspace. Native 945 KB Windows C++20 app encrypted with AES-256-GCM and Argon2id, backed up directly to your Google Drive.',
+    'Henyali (হেঁয়ালি): Open-source zero-knowledge encrypted workspace. Native 991 KB Windows C++20 app encrypted with AES-256-GCM and Argon2id, backed up directly to your Google Drive.',
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: true,
@@ -20,7 +20,7 @@ export default defineConfig({
       {
         property: 'og:description',
         content:
-          'Native 945 KB Windows C++20 vault for API keys, credentials, and private notes. Encrypted locally with AES-256-GCM and Argon2id, backed up directly to your Google Drive appDataFolder.',
+          'Native 991 KB Windows C++20 vault for API keys, credentials, and private notes. Encrypted locally with AES-256-GCM and Argon2id, backed up directly to your Google Drive appDataFolder.',
       },
     ],
   ],

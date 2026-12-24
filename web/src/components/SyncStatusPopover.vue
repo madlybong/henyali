@@ -61,10 +61,10 @@ const cardUi = computed(() => {
     case 'synced':
       return {
         label: `Synced · ${rel}`,
-        dotClass: 'bg-accent',
+        dotClass: 'bg-ok',
         icon: CheckCircle2,
-        iconClass: 'text-accent',
-        borderClass: 'border-accent/25',
+        iconClass: 'text-ok',
+        borderClass: 'border-ok/25',
       }
     case 'syncing':
       return {
@@ -317,7 +317,7 @@ defineExpose({ openFromExternal })
           <button
             type="button"
             :disabled="vault.syncing"
-            class="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-accent-hover disabled:opacity-50 cursor-pointer"
+            class="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent-fill px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-accent-fill-hover disabled:opacity-50 cursor-pointer"
             @click="handleSyncClick"
           >
             <RefreshCw class="h-3.5 w-3.5" :class="{ 'animate-spin': vault.syncing }" />

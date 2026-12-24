@@ -166,7 +166,7 @@ async function saveManual(): Promise<void> {
             <button
               type="submit"
               :disabled="saving"
-              class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-accent-hover disabled:opacity-50 cursor-pointer"
+              class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50 cursor-pointer"
             >
               <Upload class="h-3.5 w-3.5" />
               Save &amp; Continue

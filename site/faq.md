@@ -38,7 +38,7 @@ Because Henyali is zero-knowledge, nobody can reset or recover your vault withou
 
 ## Why native C++20 instead of Electron?
 
-Electron applications bundle a full Chromium runtime for every desktop install. By pairing a thin native C++20 Win32 and WebView2 executable (**945 KB**, **5.6 MB** complete portable ZIP with OpenSSL 3 and libcurl) with a shared Vue 3 interface, Henyali launches fast, locks key memory with `VirtualLock`, excludes secrets from `Win+V`, and integrates natively with the Windows system tray and global hotkeys.
+Electron applications bundle a full Chromium runtime for every desktop install. By pairing a thin native C++20 Win32 and WebView2 executable (**991 KB**, **5.6 MB** complete portable ZIP with OpenSSL 3 and libcurl) with a shared Vue 3 interface, Henyali launches fast, locks key memory with `VirtualLock`, excludes secrets from `Win+V`, and integrates natively with the Windows system tray and global hotkeys.
 
 ## Are macOS builds and hardware security keys planned?
 

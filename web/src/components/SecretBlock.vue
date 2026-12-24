@@ -212,7 +212,7 @@ function updateFieldKind(kind: SecretFieldKind): void {
         <button
           type="button"
           :disabled="!block.value"
-          class="inline-flex items-center gap-1 rounded-lg bg-bg-elevated px-2.5 py-1.5 text-xs font-medium text-text-primary transition hover:bg-accent hover:text-slate-950 disabled:opacity-40 cursor-pointer"
+          class="inline-flex items-center gap-1 rounded-lg bg-bg-elevated px-2.5 py-1.5 text-xs font-medium text-text-primary transition hover:bg-accent-fill hover:text-white disabled:opacity-40 cursor-pointer"
           @click="copyValue"
         >
           <Check v-if="copied" class="h-3.5 w-3.5" />
@@ -234,7 +234,7 @@ function updateFieldKind(kind: SecretFieldKind): void {
     <div v-if="genOpen" class="mt-2.5 flex flex-wrap items-center gap-2 rounded-lg border border-border-subtle bg-bg-elevated p-2.5 text-xs">
       <button
         type="button"
-        class="inline-flex items-center gap-1 rounded-lg bg-accent px-2.5 py-1 font-semibold text-slate-950 hover:bg-accent-hover cursor-pointer"
+        class="inline-flex items-center gap-1 rounded-lg bg-accent-fill px-2.5 py-1 font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
         @click="applyRandom"
       >
         <Sparkles class="h-3 w-3" />

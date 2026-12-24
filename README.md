@@ -3,17 +3,17 @@
 </p>
 
 <p align="center">
-  <a href="https://madlybong.github.io/henyali/"><img src="https://img.shields.io/badge/Docs-Website%20%26%20Guide-3ecf8e?style=flat-square" alt="Documentation" /></a>
+  <a href="https://madlybong.github.io/henyali/"><img src="https://img.shields.io/badge/Docs-Website%20%26%20Guide-c8102e?style=flat-square" alt="Documentation" /></a>
   <a href="https://github.com/madlybong/henyali/releases"><img src="https://img.shields.io/badge/Release-v0.2.0--beta.1-f59e0b?style=flat-square" alt="Beta Release" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-3b82f6?style=flat-square" alt="Apache-2.0 License" /></a>
-  <img src="https://img.shields.io/badge/Core-C%2B%2B20%20%7C%20OpenSSL%203.5-00599C?style=flat-square" alt="C++20" />
-  <img src="https://img.shields.io/badge/UI-Vue%203%20%7C%20Bun%20%7C%20VitePress-42b883?style=flat-square" alt="Vue 3 + Bun + VitePress" />
-  <a href="https://github.com/sponsors/madlybong"><img src="https://img.shields.io/badge/Buy%20me%20a%20beer-Sponsor-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-27272a?style=flat-square" alt="Apache-2.0 License" /></a>
+  <img src="https://img.shields.io/badge/Core-C%2B%2B20%20%7C%20OpenSSL%203.5-27272a?style=flat-square" alt="C++20" />
+  <img src="https://img.shields.io/badge/UI-Vue%203%20%7C%20Bun%20%7C%20VitePress-27272a?style=flat-square" alt="Vue 3 + Bun + VitePress" />
+  <a href="https://github.com/sponsors/madlybong"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-c8102e?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" /></a>
 </p>
 
 <p align="center">
   <strong>Henyali</strong> (<em>হেঁয়ালি</em> — Bengali for <em>riddle, enigma, or cipher</em>) is a free, open-source, zero-knowledge encrypted workspace for <strong>API keys, passwords, <code>.env</code> secrets, and private notes</strong>.<br/>
-  Native <strong>~820 KB C++20</strong> desktop app. Zero Electron bloat. Zero subscriptions. Synced directly to your own Google Drive.
+  Native <strong>991 KB C++20</strong> desktop app (<strong>5.6 MB</strong> complete portable ZIP). Zero Electron bloat. Zero subscriptions. Synced directly to your own Google Drive.
 </p>
 
 > [!NOTE]
@@ -37,7 +37,7 @@ Most tools force an awkward tradeoff:
 ```mermaid
 flowchart LR
     subgraph Device["Your PC / Browser (Plaintext ONLY Here)"]
-        Desk["henyali-desktop.exe<br/>C++20 Win32 + WebView2 (~820 KB)<br/>OpenSSL 3.5 (AES-256-GCM + Argon2id)"]
+        Desk["henyali-desktop.exe<br/>C++20 Win32 + WebView2 (991 KB)<br/>OpenSSL 3.5 (AES-256-GCM + Argon2id)"]
         Web["Emergency Web Vault (/vault)<br/>Vue 3 + WebCrypto + Argon2id WASM"]
     end
 
@@ -124,7 +124,7 @@ deno task test
 ```text
 henyali/
 ├── apps/
-│   ├── desktop-win/     # Thin native C++20 Win32 + WebView2 host (~820 KB)
+│   ├── desktop-win/     # Thin native C++20 Win32 + WebView2 host (991 KB)
 │   ├── server-linux/    # Single-user C++20 zero-knowledge relay + SPA server
 │   └── cloud-auth/      # Optional Deno Deploy + Neon Postgres OAuth broker (invite-only default)
 ├── libs/vault_core/     # Shared C++20 crypto, merge, storage & sync engine
