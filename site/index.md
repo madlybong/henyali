@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Henyali (হেঁয়ালি) — Zero-Knowledge Encrypted Workspace
+title: "Henyali: Private by architecture."
 titleTemplate: false
 sidebar: false
 aside: false

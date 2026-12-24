@@ -1,31 +1,31 @@
 # Everyday Workspace
 
-Henyali is designed so software developers, founders, art directors, and business owners can organize sensitive information comfortably without feeling like they are fighting a spreadsheet.
+Henyali organizes API keys, credentials, environment variables, and notes into structured pages instead of flat spreadsheet rows.
 
-## Notion-Style Block Pages
+## Structured Block Pages
 
-Click **New Page** (or press `Ctrl+N`) and choose a starter template or type `/` to insert blocks:
+Press <kbd>Ctrl</kbd>+<kbd>N</kbd> (or click **New Page**) and type `/` to add blocks:
 
-* **Text & Headings** — Plain notes, runbooks, client briefs, onboarding checklists.
-* **Masked Secret Block** — Copy-first card that hides passwords, API tokens, or license numbers until you click reveal, with a built-in **CSPRNG password & passphrase generator**.
-* **Key-Value Table (`.env` Ready)** — Store environment variables (`API_KEY`, `DB_URL`, etc.) cleanly with individual secret masking and one-click `.env` copy/export.
-* **Checklist** — Track launch tasks, rotation reminders, or travel documents.
-* **Code Block** — Syntax-highlighted editor powered by CodeMirror 6 (JSON, YAML, Markdown, config snippets).
-* **Divider** — Clean visual breathing room.
+* **Text and Headings:** Plain notes, runbooks, client briefs, and operational procedures.
+* **Masked Secret Block:** Copy-first field that masks passwords, API tokens, and license keys until revealed, with a built-in CSPRNG password and passphrase generator.
+* **Key-Value Table (`.env` Ready):** Store environment variables (`API_KEY`, `DB_URL`) with per-row masking and one-click `.env` copy or export.
+* **Checklist:** Track rotation tasks, release checks, or travel documents.
+* **Code Block:** Syntax-highlighted editor powered by CodeMirror 6 (JSON, YAML, Markdown, configuration files).
+* **Divider:** Visual separation between sections on longer pages.
 
-## Instant Copy Without Leaving Your Work
+## Quick Find and Direct Copy
 
-1. Press **`Ctrl+K`** (or **`Ctrl+Alt+H`** from anywhere in Windows!).
-2. Type the page name or secret label (for example `Stripe` or `API_KEY`).
-3. Hit Enter to copy the secret directly to your clipboard — **without even opening the page**.
+1. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> inside the app, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> from anywhere in Windows.
+2. Type a page title or secret label (for example `Stripe` or `API_KEY`).
+3. Press <kbd>Enter</kbd> to copy the secret value straight to your clipboard without opening the page.
 
-## Clipboard Protection (Windows)
+## Windows Clipboard Protection
 
-Whenever you copy a secret inside Henyali:
+Every secret copied inside Henyali is handled with two safeguards:
 
-* It is excluded from **Windows Clipboard History (`Win+V`)** and **Cloud Clipboard sync**.
-* A subtle countdown pill clears it automatically after **30 seconds** (configurable in Settings → General) — only if you haven't copied something else in the meantime.
+* Excluded from Windows Clipboard History (<kbd>Win</kbd>+<kbd>V</kbd>) and Cloud Clipboard sync.
+* Automatically cleared after **30 seconds** (configurable under **Settings -> General**), only if you have not copied new content in the meantime.
 
-## Continuous Auto-Save
+## Atomic 600ms Local Auto-Save
 
-Every edit saves **encrypted locally after 600ms** (and immediately flushes when switching pages, closing to tray, locking, or quitting) — zero manual save required.
+Every edit is encrypted and written atomically to local disk **600ms** after you pause typing. Pending changes also flush immediately when switching pages, minimizing to the tray, locking the vault, or quitting.

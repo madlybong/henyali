@@ -1,28 +1,27 @@
-# Recovery & Zero-Knowledge Security
+# Recovery and Security
 
-## What Happens If My Computer Dies?
+## Recovering After Hardware Failure
 
-If you enabled Google Drive backup (either via your self-hosted Cloud Auth server or BYO Google OAuth):
+If Google Drive backup is enabled (via your self-hosted Cloud Auth broker or your own Google OAuth JSON):
 
-1. Download **Henyali Desktop** on your new Windows PC (or open **`/vault`** on your self-hosted server in any browser on macOS, Linux, or Windows).
-2. Click **Continue with Google** using the same Google account.
+1. Install Henyali Desktop on the replacement Windows PC, or open `/vault` on your self-hosted broker in any modern browser on macOS, Linux, or Windows.
+2. Sign in with the same Google account.
 3. Henyali downloads `vault.v1.enc` directly from your hidden Google Drive `appDataFolder`.
-4. Unlock with either your **Vault Passphrase** or your **Emergency Recovery Card** (56-character key or QR code).
+4. Unlock using either your **Vault Passphrase** or your printed **Emergency Recovery Card** (56-character Crockford Base32 key or QR code).
 
-## Revoking a Lost or Stolen Computer
+## Revoking a Lost or Stolen Device
 
-When using the Cloud Auth Security Portal (`/account`):
+When connected to the Cloud Auth Security Portal (`/account`):
 
 1. Sign in with Google at your server's `/account` page.
-2. Find the lost PC under **Linked Devices** and click **Revoke** (or **Sign Out All Other Devices**).
-3. That PC immediately receives `401 DEVICE_REVOKED` and can no longer mint Google Drive access tokens.
+2. Locate the lost computer under **Linked Devices** and click **Revoke** (or **Sign Out All Other Devices**).
+3. Subsequent token requests from that computer return `401 DEVICE_REVOKED` immediately, preventing further Google Drive access.
 
-## Cryptographic Envelope (`Vault Format v1`)
+## Security Summary (`AVLT` v1)
 
-* **Header Magic:** `AVLT` v1 (authenticated as AES-GCM Additional Authenticated Data — tampering with a single byte fails decryption).
-* **Symmetric Cipher:** `AES-256-GCM` with fresh 96-bit CSPRNG IV per save and per key slot.
-* **Key Derivation:** `Argon2id` (`m=64 MiB, t=3, p=1`, RFC 9106) + `HKDF-SHA-256` per-purpose subkeys (`PBKDF2-SHA-256` supported as fallback slot).
-* **Compression:** Gzip with strict 64 MiB zip-bomb guard.
-* **Multi-Slot DEK Wrapping:** Password slot + Recovery Key slot wrap the same 256-bit random DEK independently (rotating your passphrase never forces re-encrypting the vault body).
-* **Native Memory Hygiene:** `SecureBytes` uses `VirtualLock`/`mlock` + `OPENSSL_cleanse` and wipes immediately on lock, `WTS_SESSION_LOCK`, or quit.
-* **Cross-Language Parity:** C++20 (OpenSSL 3.5) and Browser TypeScript (WebCrypto + `hash-wasm` Argon2id WASM) decrypt each other's envelopes bit-for-bit, verified in CI by shared golden test vectors (`tests/vectors/`).
+* **Authenticated header:** Magic `AVLT` v1 and JSON metadata are bound as AES-GCM Additional Authenticated Data. Any single-bit modification causes decryption to fail.
+* **Cipher and IV:** `AES-256-GCM` with a fresh 96-bit CSPRNG IV per save and per key slot.
+* **Key derivation:** `Argon2id` (`m=64 MiB`, `t=3`, `p=1`, RFC 9106) for passphrases and `HKDF-SHA-256` for recovery keys and payload subkeys.
+* **Compression guard:** Gzip payload decompression enforces a 64 MiB expansion limit.
+* **Memory cleanup:** Key buffers use `VirtualLock` on Windows (`mlock` on Linux) and `OPENSSL_cleanse` on lock, `WTS_SESSION_LOCK`, or exit.
+* **Verified parity:** 19 C++20 Catch2 tests, 15 browser Vitest tests, and 5 Deno Cloud Auth tests verify shared golden vectors in `tests/vectors/`.

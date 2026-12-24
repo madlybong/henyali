@@ -15,7 +15,7 @@ interface SyncStateSpec {
   id: string
   tab: string
   label: string
-  tone: 'ok' | 'warn' | 'err' | 'muted'
+  tone: 'ok' | 'active' | 'warn' | 'err' | 'muted'
   trayTip: string
   notify: boolean
   notifyText: string
@@ -26,62 +26,62 @@ const states: SyncStateSpec[] = [
   {
     id: 'synced',
     tab: 'Synced',
-    label: 'Synced · 2m ago',
+    label: 'Synced, 2m ago',
     tone: 'ok',
-    trayTip: 'Henyali — Synced with Drive (Unlocked)',
+    trayTip: 'Henyali: Synced with Drive (Unlocked)',
     notify: false,
-    notifyText: 'Silent — routine clean syncs never spam your desktop.',
-    detail: 'Local SHA-256 matches Google Drive appDataFolder exactly. Safety copy vault.v1.prev.enc is ready.',
+    notifyText: 'Silent. Routine clean syncs never interrupt your work.',
+    detail: 'Local SHA-256 matches Google Drive appDataFolder exactly. Previous snapshot vault.v1.prev.enc is stored alongside it.',
   },
   {
     id: 'syncing',
     tab: 'Syncing',
     label: 'Syncing with Drive...',
-    tone: 'ok',
-    trayTip: 'Henyali — Syncing with Drive... (Unlocked)',
+    tone: 'active',
+    trayTip: 'Henyali: Syncing with Drive (Unlocked)',
     notify: false,
-    notifyText: 'Silent — visible in sidebar card and tray tooltip.',
-    detail: 'Uploading encrypted vault.v1.enc directly to googleapis.com with If-Match optimistic locking.',
+    notifyText: 'Silent. Reflected in the sidebar status card and tray tooltip.',
+    detail: 'Uploading encrypted vault.v1.enc directly to googleapis.com with optimistic revision checks.',
   },
   {
     id: 'pending',
     tab: 'Pending Local',
-    label: 'Saved locally · Syncing soon',
+    label: 'Saved locally, syncing soon',
     tone: 'warn',
-    trayTip: 'Henyali — Pending backup (Unlocked)',
+    trayTip: 'Henyali: Pending backup (Unlocked)',
     notify: false,
-    notifyText: 'Silent — edits are already encrypted on disk.',
-    detail: 'Your change saved atomically on this PC within 600ms; Drive backup fires automatically after 3 seconds.',
+    notifyText: 'Silent. Changes are already encrypted on local disk.',
+    detail: 'Saved atomically to disk within 600ms. Background upload runs automatically after a short debounce window.',
   },
   {
     id: 'offline',
     tab: 'Offline',
-    label: 'Offline · Saved locally',
+    label: 'Offline, saved locally',
     tone: 'muted',
-    trayTip: 'Henyali — Offline · Saved locally (Unlocked)',
+    trayTip: 'Henyali: Offline, saved locally (Unlocked)',
     notify: true,
-    notifyText: 'Calm Windows alert if retry fails: "Drive Sync Paused — saved safely on this PC."',
-    detail: 'No internet connection. Keep working normally — Henyali retries automatically when back online.',
+    notifyText: 'Quiet Windows alert on retry failure: "Drive sync paused. Saved safely on this PC."',
+    detail: 'No network connection. Keep working normally. Henyali retries automatically when connectivity returns.',
   },
   {
     id: 'conflict',
     tab: 'Conflict',
-    label: 'Sync conflict · Review',
+    label: 'Sync conflict, review',
     tone: 'warn',
-    trayTip: 'Henyali — Sync conflict (Unlocked)',
+    trayTip: 'Henyali: Sync conflict (Unlocked)',
     notify: true,
-    notifyText: 'Warning alert (click opens Conflicts view): "1 page needs review."',
-    detail: 'Two devices edited the same item offline. Deterministic 3-way merge preserved both versions safely.',
+    notifyText: 'Actionable Windows alert (opens Conflicts view): "1 item needs review."',
+    detail: 'Two devices modified the same item offline. Both versions are preserved for explicit review rather than overwritten.',
   },
   {
     id: 'error',
     tab: 'Reconnect',
-    label: 'Sync paused · Reconnect',
+    label: 'Sync paused, reconnect',
     tone: 'err',
-    trayTip: 'Henyali — Sign-in needed (Unlocked)',
+    trayTip: 'Henyali: Sign-in needed (Unlocked)',
     notify: true,
-    notifyText: 'Warning alert (click opens Sign-In): "Device was revoked or Google permission expired."',
-    detail: 'Local vault remains 100% readable offline. Re-authenticate with Google to resume Drive backup.',
+    notifyText: 'Actionable Windows alert (opens Sign-In): "Device was revoked or Google permission expired."',
+    detail: 'Your local vault remains completely readable offline. Re-authenticate with Google to resume Drive backup.',
   },
 ]
 
@@ -91,11 +91,13 @@ const active = computed(() => states.find((s) => s.id === activeId.value) ?? sta
 
 <template>
   <div class="hy-sync-demo">
-    <div class="hy-sync-demo__tabs">
+    <div class="hy-sync-demo__tabs" role="tablist" aria-label="Local to Drive sync states">
       <button
         v-for="st in states"
         :key="st.id"
         type="button"
+        role="tab"
+        :aria-selected="activeId === st.id"
         class="hy-sync-demo__tab"
         :class="{ 'is-active': activeId === st.id }"
         @click="activeId = st.id"
@@ -106,14 +108,14 @@ const active = computed(() => states.find((s) => s.id === activeId.value) ?? sta
 
     <div class="hy-sync-demo__grid">
       <div class="hy-sync-demo__card" :class="`tone-${active.tone}`">
-        <div class="hy-sync-demo__k">Sidebar Status Card</div>
+        <div class="hy-sync-demo__k">Sidebar Status</div>
         <div class="hy-sync-demo__status">
-          <IconCloudCheck v-if="active.id === 'synced'" :size="16" :stroke="1.9" />
-          <IconRefresh v-else-if="active.id === 'syncing'" :size="16" :stroke="1.9" class="hy-spin" />
-          <IconCloudUpload v-else-if="active.id === 'pending'" :size="16" :stroke="1.9" />
-          <IconCloudOff v-else-if="active.id === 'offline'" :size="16" :stroke="1.9" />
-          <IconAlertTriangle v-else-if="active.id === 'conflict'" :size="16" :stroke="1.9" />
-          <IconX v-else :size="16" :stroke="1.9" />
+          <IconCloudCheck v-if="active.id === 'synced'" :size="17" :stroke="1.9" />
+          <IconRefresh v-else-if="active.id === 'syncing'" :size="17" :stroke="1.9" class="hy-spin" />
+          <IconCloudUpload v-else-if="active.id === 'pending'" :size="17" :stroke="1.9" />
+          <IconCloudOff v-else-if="active.id === 'offline'" :size="17" :stroke="1.9" />
+          <IconAlertTriangle v-else-if="active.id === 'conflict'" :size="17" :stroke="1.9" />
+          <IconX v-else :size="17" :stroke="1.9" />
           <span>{{ active.label }}</span>
         </div>
         <p class="hy-sync-demo__detail">{{ active.detail }}</p>
@@ -125,11 +127,11 @@ const active = computed(() => states.find((s) => s.id === activeId.value) ?? sta
           <code class="hy-mono">{{ active.trayTip }}</code>
         </div>
         <div class="hy-sync-demo__row">
-          <span class="hy-sync-demo__k">Native OS Notification</span>
+          <span class="hy-sync-demo__k">Native OS Alert</span>
           <span class="hy-sync-demo__notif" :class="{ 'is-on': active.notify }">
-            <IconBell v-if="active.notify" :size="14" :stroke="1.85" />
-            <IconBellOff v-else :size="14" :stroke="1.85" />
-            {{ active.notifyText }}
+            <IconBell v-if="active.notify" :size="14" :stroke="1.8" />
+            <IconBellOff v-else :size="14" :stroke="1.8" />
+            <span>{{ active.notifyText }}</span>
           </span>
         </div>
       </div>
@@ -140,106 +142,134 @@ const active = computed(() => states.find((s) => s.id === activeId.value) ?? sta
 <style scoped>
 .hy-sync-demo {
   margin: 24px 0;
-  padding: 18px;
+  padding: 20px;
   border-radius: var(--hy-radius-lg);
-  border: 1px solid var(--hy-border);
-  background: var(--hy-panel);
+  background: var(--hy-surface);
+  border: 1px solid var(--hy-hairline);
 }
+
 .hy-sync-demo__tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
+
 .hy-sync-demo__tab {
-  padding: 6px 12px;
+  padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid var(--hy-border);
-  background: var(--hy-elevated);
+  border: 1px solid var(--hy-hairline);
+  background: var(--hy-surface-2);
   color: var(--hy-text-2);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
+
+.hy-sync-demo__tab:hover {
+  background: var(--hy-surface-hover);
+  color: var(--hy-text);
+}
+
 .hy-sync-demo__tab.is-active {
   background: var(--hy-accent-soft);
   border-color: var(--hy-accent);
   color: var(--hy-accent);
   font-weight: 600;
 }
+
 .hy-sync-demo__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
-.hy-sync-demo__card {
-  padding: 16px;
+
+.hy-sync-demo__card,
+.hy-sync-demo__meta {
+  padding: 18px 20px;
   border-radius: var(--hy-radius-md);
-  border: 1px solid var(--hy-border);
-  background: var(--hy-elevated);
+  background: var(--hy-surface-2);
+  border: 1px solid var(--hy-hairline-soft);
 }
-.hy-sync-demo__card.tone-ok { border-color: var(--hy-accent-border); }
-.hy-sync-demo__card.tone-warn { border-color: color-mix(in srgb, var(--hy-warn) 45%, transparent); }
-.hy-sync-demo__card.tone-err { border-color: color-mix(in srgb, var(--hy-danger) 45%, transparent); }
+
+.hy-sync-demo__card.tone-ok { border-color: color-mix(in srgb, var(--hy-ok) 35%, transparent); }
+.hy-sync-demo__card.tone-active { border-color: var(--hy-accent-ring); }
+.hy-sync-demo__card.tone-warn { border-color: color-mix(in srgb, var(--hy-warn) 35%, transparent); }
+.hy-sync-demo__card.tone-err { border-color: color-mix(in srgb, var(--hy-danger) 35%, transparent); }
+
 .hy-sync-demo__k {
   display: block;
-  font-family: var(--vp-font-family-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--hy-text-3);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
+
 .hy-sync-demo__status {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 15px;
+  gap: 8px;
+  font-size: 15.5px;
   font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--hy-text);
 }
-.tone-ok .hy-sync-demo__status { color: var(--hy-accent); }
+
+.tone-ok .hy-sync-demo__status { color: var(--hy-ok); }
+.tone-active .hy-sync-demo__status { color: var(--hy-accent); }
 .tone-warn .hy-sync-demo__status { color: var(--hy-warn); }
 .tone-err .hy-sync-demo__status { color: var(--hy-danger); }
+
 .hy-sync-demo__detail {
-  margin: 8px 0 0;
-  font-size: 12.5px;
-  line-height: 1.55;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.58;
   color: var(--hy-text-2);
 }
+
 .hy-sync-demo__meta {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: var(--hy-radius-md);
-  border: 1px solid var(--hy-border);
-  background: var(--hy-elevated);
+  gap: 14px;
 }
+
 .hy-sync-demo__row code {
   display: inline-block;
   font-size: 11.5px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: var(--hy-panel);
-  border: 1px solid var(--hy-border);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--hy-surface);
+  border: 1px solid var(--hy-hairline);
   color: var(--hy-text);
 }
+
 .hy-sync-demo__notif {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  font-size: 12.5px;
-  line-height: 1.45;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--hy-text-2);
 }
-.hy-sync-demo__notif.is-on { color: var(--hy-text); }
-.hy-spin { animation: hy-spin 1.4s linear infinite; }
-@keyframes hy-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-@media (max-width: 768px) {
-  .hy-sync-demo__grid { grid-template-columns: 1fr; }
+.hy-sync-demo__notif.is-on {
+  color: var(--hy-text);
+}
+
+.hy-spin {
+  animation: hy-spin 1.4s linear infinite;
+}
+
+@keyframes hy-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 767px) {
+  .hy-sync-demo__grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

@@ -4,7 +4,7 @@ export default defineConfig({
   base: '/henyali/',
   title: 'Henyali',
   description:
-    'Henyali (হেঁয়ালি) — Zero-knowledge native C++20 encrypted workspace & secrets vault backed up directly to your own Google Drive.',
+    'Henyali (হেঁয়ালি): Open-source zero-knowledge encrypted workspace. Native 945 KB Windows C++20 app encrypted with AES-256-GCM and Argon2id, backed up directly to your Google Drive.',
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: true,
@@ -12,15 +12,15 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/henyali/logo.svg' }],
-    ['meta', { name: 'theme-color', content: '#0d0f13' }],
+    ['meta', { name: 'theme-color', content: '#0a0a0c' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Henyali (হেঁয়ালি) — Zero-Knowledge Encrypted Workspace' }],
+    ['meta', { property: 'og:title', content: 'Henyali (হেঁয়ালি): Private by architecture.' }],
     [
       'meta',
       {
         property: 'og:description',
         content:
-          'Native C++20 (~820 KB) vault for API keys, credentials, and private notes. Encrypted locally with AES-256-GCM + Argon2id and backed up directly to your Google Drive.',
+          'Native 945 KB Windows C++20 vault for API keys, credentials, and private notes. Encrypted locally with AES-256-GCM and Argon2id, backed up directly to your Google Drive appDataFolder.',
       },
     ],
   ],
@@ -87,8 +87,8 @@ export default defineConfig({
 
     footer: {
       message:
-        'Open source under <a href="https://github.com/madlybong/henyali/blob/main/LICENSE">Apache-2.0</a> · Public Beta v0.2.0-beta.1 · <a href="https://github.com/sponsors/madlybong">Sponsor on GitHub</a>',
-      copyright: 'Henyali (হেঁয়ালি) — Zero trackers, zero telemetry',
+        'Open source under <a href="https://github.com/madlybong/henyali/blob/main/LICENSE">Apache-2.0</a> | Public Beta v0.2.0-beta.1 | <a href="https://github.com/sponsors/madlybong">Sponsor on GitHub</a>',
+      copyright: 'Henyali (হেঁয়ালি). Zero trackers, zero telemetry.',
     },
   },
 })

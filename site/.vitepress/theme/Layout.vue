@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
-import { IconBeer, IconArrowUpRight } from '@tabler/icons-vue'
+import { IconHeart, IconArrowUpRight } from '@tabler/icons-vue'
 
 const { Layout } = DefaultTheme
 </script>
@@ -15,14 +15,14 @@ const { Layout } = DefaultTheme
         class="hy-sidebar-sponsor"
       >
         <span class="hy-sidebar-sponsor__icon" aria-hidden="true">
-          <IconBeer :size="16" :stroke="1.75" />
+          <IconHeart :size="15" :stroke="1.75" />
         </span>
         <span class="hy-sidebar-sponsor__body">
           <span class="hy-sidebar-sponsor__title">
-            Buy me a beer
+            Sponsor Henyali
             <IconArrowUpRight :size="13" :stroke="1.75" />
           </span>
-          <span class="hy-sidebar-sponsor__desc">Help fund code-signing &amp; macOS builds.</span>
+          <span class="hy-sidebar-sponsor__desc">Support Windows code-signing and macOS builds.</span>
         </span>
       </a>
     </template>

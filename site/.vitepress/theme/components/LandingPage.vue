@@ -1,623 +1,902 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { withBase } from 'vitepress'
 import {
-  IconArrowRight,
   IconArrowUpRight,
-  IconBeer,
-  IconBell,
-  IconBrandGithub,
-  IconCheck,
-  IconCloudCheck,
+  IconChevronRight,
   IconDeviceDesktop,
-  IconDownload,
-  IconKeyboard,
+  IconHeart,
   IconKey,
-  IconMinus,
-  IconQrcode,
+  IconLayoutGrid,
   IconServer,
-  IconShieldCheck,
-  IconTerminal2,
+  IconShieldLock,
 } from '@tabler/icons-vue'
-import HeroWorkspaceDemo from './HeroWorkspaceDemo.vue'
 import CryptoEnvelopeExplorer from './CryptoEnvelopeExplorer.vue'
 
-const stats = [
-  { value: '~820 KB', label: 'Native C++20 desktop binary (zero Electron)' },
-  { value: '0 bytes', label: 'Vault data stored on any Henyali server' },
-  { value: 'AES-256-GCM', label: 'Argon2id + HKDF, C++ / WebCrypto parity' },
-  { value: 'Apache-2.0', label: 'Free for personal, team & commercial use' },
+const rootRef = ref<HTMLElement | null>(null)
+let observer: IntersectionObserver | null = null
+
+const metrics = [
+  {
+    value: '945 KB',
+    label: 'Native Windows C++20 executable (henyali-desktop.exe)',
+  },
+  {
+    value: '5.6 MB',
+    label: 'Complete portable ZIP with OpenSSL 3, libcurl, and WebView2 UI',
+  },
+  {
+    value: '0 bytes',
+    label: 'Vault plaintext or ciphertext stored on our servers',
+  },
+  {
+    value: 'Apache-2.0',
+    label: 'Free for personal, team, and commercial self-hosting',
+  },
 ]
 
-const comparison = [
-  { tool: 'Henyali (Beta)', blocks: 'yes', native: 'yes', e2ee: 'yes', drive: 'yes', teams: 'yes' },
-  { tool: 'Notion', blocks: 'yes', native: 'no', e2ee: 'no', drive: 'no', teams: 'paid' },
-  { tool: 'KeePassXC', blocks: 'no', native: 'yes', e2ee: 'yes', drive: 'manual', teams: 'yes' },
-  { tool: 'Bitwarden', blocks: 'limited', native: 'no', e2ee: 'yes', drive: 'no', teams: 'paid' },
+const runModes = [
+  {
+    icon: IconDeviceDesktop,
+    title: 'Offline Windows Desktop',
+    meta: '945 KB exe, 5.6 MB portable ZIP',
+    body: 'Extract and launch with no installer and no account required. Vaults stay in %LOCALAPPDATA%\\Henyali\\vault.v1.enc with Win+V clipboard history exclusion.',
+    href: '/download',
+    cta: 'Download beta',
+  },
+  {
+    icon: IconKey,
+    title: 'Invite-Only Cloud Broker',
+    meta: 'Deno Deploy + Neon Postgres',
+    body: 'Run a zero-credit-card OAuth broker for yourself or your team with ALLOW_PUBLIC_SIGNUP=false. Encrypted backups still travel straight to each user Google Drive.',
+    href: '/guide/self-hosting',
+    cta: 'Broker setup',
+  },
+  {
+    icon: IconServer,
+    title: 'Self-Hosted Linux Server',
+    meta: '627 KB native binary or Docker',
+    body: 'Deploy henyali-server on Debian or Ubuntu behind Nginx or Caddy for internal team networks. Zero telemetry, zero external runtime dependencies.',
+    href: '/guide/self-hosting',
+    cta: 'Server guide',
+  },
 ]
+
+onMounted(() => {
+  if (typeof window === 'undefined' || !rootRef.value) return
+  const targets = rootRef.value.querySelectorAll('.hy-reveal')
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'))
+    return
+  }
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer?.unobserve(entry.target)
+        }
+      }
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+  )
+  targets.forEach((el) => observer?.observe(el))
+})
+
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  observer = null
+})
 </script>
 
 <template>
-  <div class="hy-page">
-    <!-- 1. Asymmetric Split Hero (strictly 4 left-column elements) -->
+  <main ref="rootRef" class="hy-landing">
+    <!-- Section 1: Keynote Hero -->
     <section class="hy-hero">
-      <div class="hy-container hy-hero__grid">
-        <div class="hy-hero__copy">
-          <span class="hy-eyebrow hy-hero__badge">
-            Public Beta · v0.2.0-beta.1 · Apache-2.0
-          </span>
-          <h1 class="hy-hero__h1">
-            Your calm, zero-knowledge vault for keys &amp; notes.
-          </h1>
-          <p class="hy-hero__sub">
-            Henyali (হেঁয়ালি) — ~820 KB native C++20 workspace encrypted locally and backed up straight to your Google Drive.
-          </p>
-          <div class="hy-hero__ctas">
-            <a href="/henyali/download" class="hy-btn hy-btn--primary">
-              <IconDownload :size="17" :stroke="1.9" />
-              Download Beta
-            </a>
-            <a href="/henyali/guide/getting-started" class="hy-btn hy-btn--secondary">
-              Read the Guide
-              <IconArrowRight :size="16" :stroke="1.8" />
-            </a>
+      <div class="hy-container hy-hero__copy">
+        <h1 class="hy-hero__title">Private by architecture.</h1>
+        <p class="hy-hero__sub">
+          Henyali is an open-source encrypted workspace for API keys, credentials, and private notes.
+          Encrypted locally on your machine, backed up directly to your Google Drive.
+        </p>
+        <div class="hy-hero__actions">
+          <a :href="withBase('/download')" class="hy-btn hy-btn--primary">
+            Download Beta
+          </a>
+          <a :href="withBase('/guide/getting-started')" class="hy-link-chevron">
+            Read the guide
+            <IconChevronRight :size="16" :stroke="2" aria-hidden="true" />
+          </a>
+        </div>
+        <p class="hy-hero__note">
+          Public Beta v0.2.0-beta.1 for Windows x64, Debian, and Ubuntu
+        </p>
+      </div>
+
+      <div class="hy-hero__stage">
+        <div class="hy-hero__frame">
+          <img
+            :src="withBase('/images/hero-vault.png')"
+            alt="Precision-machined dark anodized titanium and smoked glass monolithic vault block on matte obsidian surface"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Measured Engineering Strip -->
+    <section class="hy-section hy-reveal" aria-label="Measured build specifications">
+      <div class="hy-container">
+        <div class="hy-metrics">
+          <div v-for="item in metrics" :key="item.value" class="hy-metric">
+            <div class="hy-metric__value hy-mono">{{ item.value }}</div>
+            <p class="hy-metric__label">{{ item.label }}</p>
           </div>
         </div>
-
-        <div class="hy-hero__visual">
-          <HeroWorkspaceDemo />
-        </div>
       </div>
     </section>
 
-    <!-- 2. Proof Strip (below the hero) -->
-    <section class="hy-proof">
-      <div class="hy-container hy-proof__grid">
-        <div v-for="s in stats" :key="s.label" class="hy-proof__item">
-          <div class="hy-proof__val hy-mono">{{ s.value }}</div>
-          <div class="hy-proof__label">{{ s.label }}</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Asymmetric 5-Cell Bento Grid (2+3 split, zero empty cells) -->
-    <section class="hy-section">
+    <!-- Section 3: Asymmetric 4-Cell Editorial Bento -->
+    <section class="hy-section hy-reveal">
       <div class="hy-container">
-        <span class="hy-eyebrow">Built for Everyday Calm</span>
-        <h2 class="hy-h2">Power-user security without the spreadsheet feel.</h2>
-        <p class="hy-lead">
-          Designed for developers, founders, designers, and teams who keep API keys, passwords, and private notes close at hand.
-        </p>
+        <div class="hy-section__head">
+          <h2 class="hy-section__title">Designed to disappear behind your work.</h2>
+          <p class="hy-section__sub">
+            Native desktop integration, clear sync telemetry, and offline recovery without running a bloated browser runtime.
+          </p>
+        </div>
 
         <div class="hy-bento">
-          <!-- Row 1: 7 / 5 -->
-          <article class="hy-bento__card hy-bento__c7">
-            <span class="hy-bento__icon"><IconKey :size="20" :stroke="1.75" /></span>
-            <h3>Notion-calm pages, masked secrets &amp; .env tables</h3>
-            <p>
-              Organize logins, API keys, checklists, and syntax-highlighted snippets with a slash menu. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to copy any secret directly without opening its page. Copied secrets are excluded from Windows Clipboard History (<kbd>Win</kbd>+<kbd>V</kbd>) and auto-clear automatically.
-            </p>
-            <div class="hy-bento__chips">
-              <span>Masked Secret Cards</span>
-              <span>CSPRNG Generator</span>
-              <span>.env Import / Export</span>
-              <span>CodeMirror 6</span>
+          <!-- Row 1 Left (7 cols, image-led) -->
+          <article class="hy-tile hy-tile--wide hy-tile--media">
+            <div class="hy-tile__image">
+              <img
+                :src="withBase('/images/studio-sync.png')"
+                alt="Two parallel translucent smoked frosted-glass plates aligned above dark anodized aluminum with soft cool optical reflection"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="hy-tile__body">
+              <h3>Stored in your Google Drive.</h3>
+              <p>
+                Encrypted snapshots (<code>vault.v1.enc</code> and <code>vault.v1.prev.enc</code>) write directly
+                to your hidden <code>drive.appdata</code> folder over HTTPS. Inspect six live sync states,
+                compare local and remote SHA-256 checksums, and rely on automatic 5-minute background sync.
+              </p>
+              <a :href="withBase('/guide/sync-and-backup')" class="hy-link-chevron hy-tile__link">
+                Explore sync states
+                <IconChevronRight :size="15" :stroke="2" aria-hidden="true" />
+              </a>
             </div>
           </article>
 
-          <article class="hy-bento__card hy-bento__c5">
-            <span class="hy-bento__icon"><IconKeyboard :size="20" :stroke="1.75" /></span>
-            <h3>Lives quietly in your system tray</h3>
-            <p>
-              Closing hides to tray after flushing saves. Enable optional Start with Windows (<code class="hy-inline">--background</code>) and summon from anywhere with customizable global hotkeys.
-            </p>
-            <div class="hy-bento__keys">
-              <div><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd><span>Summon &amp; Quick Find</span></div>
-              <div><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd><span>Instant Lock</span></div>
+          <!-- Row 1 Right (5 cols, tonal tile) -->
+          <article class="hy-tile hy-tile--narrow hy-tile--tonal">
+            <div class="hy-tile__icon" aria-hidden="true">
+              <IconShieldLock :size="20" :stroke="1.75" />
             </div>
+            <h3>Always ready. Never in the way.</h3>
+            <p>
+              Henyali stays quiet in the Windows system tray with a single-instance guard and optional
+              login startup. Copy actions exclude Windows Clipboard History (<code>Win+V</code>) and clear
+              automatically after 30 seconds.
+            </p>
+            <div class="hy-key-list">
+              <div class="hy-key-row">
+                <span class="hy-key-group">
+                  <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>H</kbd>
+                </span>
+                <span>Summon or hide vault</span>
+              </div>
+              <div class="hy-key-row">
+                <span class="hy-key-group">
+                  <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Alt</kbd><kbd>L</kbd>
+                </span>
+                <span>Lock and clear memory</span>
+              </div>
+              <div class="hy-key-row">
+                <span class="hy-key-group">
+                  <kbd>Ctrl</kbd><kbd>K</kbd>
+                </span>
+                <span>Search pages and keys</span>
+              </div>
+            </div>
+            <a :href="withBase('/guide/desktop-power-features')" class="hy-link-chevron hy-tile__link">
+              Desktop controls
+              <IconChevronRight :size="15" :stroke="2" aria-hidden="true" />
+            </a>
           </article>
 
-          <!-- Row 2: 4 / 4 / 4 -->
-          <article class="hy-bento__card hy-bento__c4">
-            <span class="hy-bento__icon"><IconCloudCheck :size="20" :stroke="1.75" /></span>
-            <h3>Visual 6-state Local &harr; Drive sync</h3>
+          <!-- Row 2 Left (5 cols, tonal tile) -->
+          <article class="hy-tile hy-tile--narrow hy-tile--tonal">
+            <div class="hy-tile__icon" aria-hidden="true">
+              <IconLayoutGrid :size="20" :stroke="1.75" />
+            </div>
+            <h3>Structured pages, not flat lists.</h3>
             <p>
-              Compare This PC against your Google Drive <code>appDataFolder</code> side-by-side with SHA-256 verification, <code>If-Match</code> locking, and deterministic 3-way merge.
+              Organize credentials the way you already think. Group workspaces into folders, pair masked
+              secret cards with <code>.env</code> key-value tables and Markdown runbooks, and rely on
+              atomic 600ms local auto-save.
             </p>
+            <dl class="hy-mini-specs">
+              <div>
+                <dt>Auto-save</dt>
+                <dd class="hy-mono">600 ms local write</dd>
+              </div>
+              <div>
+                <dt>Clipboard clear</dt>
+                <dd class="hy-mono">30 s countdown</dd>
+              </div>
+              <div>
+                <dt>Formats</dt>
+                <dd class="hy-mono">Cards, .env, Markdown</dd>
+              </div>
+            </dl>
+            <a :href="withBase('/guide/everyday-workspace')" class="hy-link-chevron hy-tile__link">
+              Workspace guide
+              <IconChevronRight :size="15" :stroke="2" aria-hidden="true" />
+            </a>
           </article>
 
-          <article class="hy-bento__card hy-bento__c4">
-            <span class="hy-bento__icon"><IconQrcode :size="20" :stroke="1.75" /></span>
-            <h3>Dead-PC recovery &amp; Web Vault</h3>
-            <p>
-              Print an offline SVG QR Emergency Recovery Card. If a PC dies, sign in on a new computer or decrypt directly in browser memory via <code>/vault</code>.
-            </p>
-          </article>
-
-          <article class="hy-bento__card hy-bento__c4">
-            <span class="hy-bento__icon"><IconBell :size="20" :stroke="1.75" /></span>
-            <h3>Calm native OS notifications</h3>
-            <p>
-              Quiet Windows 10/11 alerts only for sync conflicts, errors, revoked devices, and lock events — never routine save spam, and never secret values.
-            </p>
+          <!-- Row 2 Right (7 cols, image-led) -->
+          <article class="hy-tile hy-tile--wide hy-tile--media">
+            <div class="hy-tile__image">
+              <img
+                :src="withBase('/images/studio-recovery.png')"
+                alt="Solid brushed dark-titanium precision hardware plate resting on matte obsidian surface"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="hy-tile__body">
+              <h3>Built to outlive your hardware.</h3>
+              <p>
+                Every vault includes a printable offline SVG QR Emergency Recovery Card backed by an
+                independent <code>HKDF-SHA-256</code> 56-character Crockford Base32 key slot. Recover
+                from any browser via <code>/vault</code> without installing desktop software, and revoke
+                lost PCs immediately from <code>/account</code>.
+              </p>
+              <a :href="withBase('/guide/recovery-and-security')" class="hy-link-chevron hy-tile__link">
+                Recovery architecture
+                <IconChevronRight :size="15" :stroke="2" aria-hidden="true" />
+              </a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. Interactive AVLT v1 Zero-Knowledge Inspector -->
-    <section class="hy-section">
+    <!-- Section 4: Interactive AVLT v1 Byte Architecture -->
+    <section class="hy-section hy-reveal">
       <div class="hy-container">
-        <span class="hy-eyebrow">Zero-Knowledge Architecture</span>
-        <h2 class="hy-h2">Inspect every byte of <code>vault.v1.enc</code>.</h2>
-        <p class="hy-lead">
-          Don't take our word for it. Select any region of the binary envelope to inspect how your data is sealed before leaving your device.
-        </p>
+        <div class="hy-section__head">
+          <h2 class="hy-section__title">Inspect every byte before it leaves your machine.</h2>
+          <p class="hy-section__sub">
+            Select a region of the <code>AVLT</code> v1 binary envelope to see how OpenSSL 3 and browser WebCrypto verify identical golden vectors.
+          </p>
+        </div>
         <CryptoEnvelopeExplorer />
       </div>
     </section>
 
-    <!-- 5. Honest Comparison & Free Self-Hosting -->
-    <section class="hy-section">
-      <div class="hy-container hy-split-2">
-        <div>
-          <span class="hy-eyebrow">No Hype</span>
-          <h2 class="hy-h2">How Henyali compares.</h2>
-          <p class="hy-lead">
-            Built to fill one specific gap: a calm, native workspace for secrets and notes that you actually own.
+    <!-- Section 5: Three Ways to Run -->
+    <section class="hy-section hy-reveal">
+      <div class="hy-container">
+        <div class="hy-section__head">
+          <h2 class="hy-section__title">Three ways to run. Same vault format.</h2>
+          <p class="hy-section__sub">
+            Start locally with zero accounts, connect an invite-only broker for your devices, or run a native server on internal infrastructure.
           </p>
-
-          <div class="hy-table-wrap">
-            <table class="hy-table">
-              <thead>
-                <tr>
-                  <th>Tool</th>
-                  <th>Secret blocks</th>
-                  <th>Native &lt;2 MB</th>
-                  <th>E2EE</th>
-                  <th>Your Drive</th>
-                  <th>Free Teams</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="row in comparison" :key="row.tool" :class="{ 'is-henyali': row.tool.startsWith('Henyali') }">
-                  <td><strong>{{ row.tool }}</strong></td>
-                  <td>
-                    <IconCheck v-if="row.blocks === 'yes'" :size="15" :stroke="2.2" class="hy-ok" />
-                    <span v-else-if="row.blocks === 'limited'" class="hy-muted">Limited</span>
-                    <IconMinus v-else :size="15" :stroke="2" class="hy-muted" />
-                  </td>
-                  <td>
-                    <IconCheck v-if="row.native === 'yes'" :size="15" :stroke="2.2" class="hy-ok" />
-                    <IconMinus v-else :size="15" :stroke="2" class="hy-muted" />
-                  </td>
-                  <td>
-                    <IconCheck v-if="row.e2ee === 'yes'" :size="15" :stroke="2.2" class="hy-ok" />
-                    <IconMinus v-else :size="15" :stroke="2" class="hy-muted" />
-                  </td>
-                  <td>
-                    <IconCheck v-if="row.drive === 'yes'" :size="15" :stroke="2.2" class="hy-ok" />
-                    <span v-else-if="row.drive === 'manual'" class="hy-muted">Manual</span>
-                    <IconMinus v-else :size="15" :stroke="2" class="hy-muted" />
-                  </td>
-                  <td>
-                    <IconCheck v-if="row.teams === 'yes'" :size="15" :stroke="2.2" class="hy-ok" />
-                    <span v-else class="hy-muted">Paid</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
 
-        <div class="hy-deploy-stack">
-          <div class="hy-deploy-card">
-            <IconDeviceDesktop :size="18" :stroke="1.75" class="hy-accent-ico" />
-            <div>
-              <h3>Local Offline PC</h3>
-              <p>Zero account, zero server. Just unzip <code>henyali-desktop.exe</code> and keep your vault encrypted locally.</p>
+        <div class="hy-modes">
+          <article v-for="mode in runModes" :key="mode.title" class="hy-mode">
+            <div class="hy-mode__icon" aria-hidden="true">
+              <component :is="mode.icon" :size="20" :stroke="1.75" />
             </div>
-          </div>
-          <div class="hy-deploy-card">
-            <IconServer :size="18" :stroke="1.75" class="hy-accent-ico" />
-            <div>
-              <h3>Free Team Broker (Deno + Neon)</h3>
-              <p>Deploy <code>apps/cloud-auth</code> with zero credit card, locked invite-only with <code>ALLOW_PUBLIC_SIGNUP=false</code>.</p>
-            </div>
-          </div>
-          <div class="hy-deploy-card">
-            <IconTerminal2 :size="18" :stroke="1.75" class="hy-accent-ico" />
-            <div>
-              <h3>Debian / Ubuntu / Docker</h3>
-              <p>Run the single-user C++20 <code>henyali-server</code> relay inside your own infrastructure with full systemd hardening.</p>
-            </div>
-          </div>
-          <a href="/henyali/guide/self-hosting" class="hy-btn hy-btn--secondary hy-deploy-cta">
-            Explore Self-Hosting Guide
-            <IconArrowRight :size="16" :stroke="1.8" />
-          </a>
+            <h3>{{ mode.title }}</h3>
+            <p class="hy-mode__meta hy-mono">{{ mode.meta }}</p>
+            <p class="hy-mode__body">{{ mode.body }}</p>
+            <a :href="withBase(mode.href)" class="hy-link-chevron">
+              {{ mode.cta }}
+              <IconChevronRight :size="15" :stroke="2" aria-hidden="true" />
+            </a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 6. Origin Story & GitHub Sponsors (Zero Trackers) -->
-    <section class="hy-section hy-footer-band">
-      <div class="hy-container hy-sponsor-grid">
-        <div class="hy-origin">
-          <span class="hy-eyebrow">Origin Story</span>
-          <h2 class="hy-h2">Why <em>Henyali</em> (হেঁয়ালি)?</h2>
-          <p class="hy-lead">
-            In Bengali, <strong>হেঁয়ালি</strong> means a <strong>riddle, enigma, or cipher</strong>. The <code>n</code> preserves the nasal <em>chandrabindu</em> (<code>ঁ</code>) sound so anyone can read and pronounce it naturally as one word.
-          </p>
-          <p class="hy-lead">
-            Everything here is open source under Apache-2.0 — free for your personal PC, your team, or your company. No tracking, no ads, no license gates.
-          </p>
-          <div class="hy-origin__links">
-            <a href="https://github.com/madlybong/henyali" class="hy-btn hy-btn--secondary">
-              <IconBrandGithub :size="17" :stroke="1.8" />
-              Star on GitHub
-            </a>
-            <a href="/henyali/architecture" class="hy-btn hy-btn--secondary">
-              <IconShieldCheck :size="17" :stroke="1.8" />
-              Security Spec
-            </a>
+    <!-- Section 6: Origin & GitHub Sponsors -->
+    <section class="hy-section hy-section--last hy-reveal">
+      <div class="hy-container">
+        <div class="hy-origin-grid">
+          <div class="hy-origin">
+            <div class="hy-origin__glyph" lang="bn">হেঁয়ালি</div>
+            <h2>Named after the Bengali word for cipher.</h2>
+            <p>
+              Pronounced <em>hen-ya-li</em>, the word carries the meaning of a riddle kept strictly between those who hold the key.
+              Henyali is released under Apache-2.0 with zero telemetry, zero ads, and 39 automated tests passing across C++20 Catch2, browser Vitest, and Deno.
+            </p>
           </div>
-        </div>
 
-        <div class="hy-sponsor-card">
-          <div class="hy-sponsor-card__head">
-            <span class="hy-sponsor-card__icon"><IconBeer :size="22" :stroke="1.75" /></span>
-            <div>
-              <h3>Free forever — buy me a beer</h3>
-              <p>Direct zero-tracker link to GitHub Sponsors</p>
+          <div class="hy-sponsor">
+            <div class="hy-sponsor__head">
+              <span class="hy-sponsor__icon" aria-hidden="true">
+                <IconHeart :size="18" :stroke="1.8" />
+              </span>
+              <h3>Sponsor on GitHub</h3>
             </div>
+            <p>
+              Henyali is free for personal, team, and commercial use. Sponsorship directly funds three public engineering milestones:
+            </p>
+            <ul class="hy-sponsor__list">
+              <li>Windows Authenticode code-signing certificate</li>
+              <li>Native macOS arm64 and x64 desktop build</li>
+              <li>Phase 2 hardware security key (FIDO2) unlock</li>
+            </ul>
+            <a
+              href="https://github.com/sponsors/madlybong"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hy-btn hy-btn--secondary"
+            >
+              Sponsor on GitHub
+              <IconArrowUpRight :size="15" :stroke="2" aria-hidden="true" />
+            </a>
           </div>
-
-          <ul class="hy-milestones">
-            <li>
-              <span class="hy-ms-dot" />
-              <div>
-                <strong>Windows Code-Signing Certificate</strong>
-                <small>Removes the SmartScreen "Unknown publisher" warning on beta installers.</small>
-              </div>
-            </li>
-            <li>
-              <span class="hy-ms-dot" />
-              <div>
-                <strong>macOS Native Build &amp; Notarization</strong>
-                <small>Apple Developer signing so Mac users get the same native speed.</small>
-              </div>
-            </li>
-            <li>
-              <span class="hy-ms-dot" />
-              <div>
-                <strong>Phase 2 Hardware Key Slots</strong>
-                <small>Windows Hello, TPM 2.0, and YubiKey FIDO2 PRF unlock support.</small>
-              </div>
-            </li>
-          </ul>
-
-          <a
-            href="https://github.com/sponsors/madlybong"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hy-btn hy-btn--primary hy-sponsor-btn"
-          >
-            <IconBeer :size="17" :stroke="1.9" />
-            Sponsor on GitHub
-            <IconArrowUpRight :size="16" :stroke="1.9" />
-          </a>
         </div>
       </div>
     </section>
-  </div>
+  </main>
 </template>
 
 <style scoped>
-/* Hero */
-.hy-hero {
-  min-height: calc(100dvh - 64px);
-  display: flex;
-  align-items: center;
-  padding: 48px 0 56px;
-  background: radial-gradient(60% 50% at 78% 36%, var(--hy-accent-soft) 0%, transparent 72%);
-}
-.hy-hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 48px;
-  align-items: center;
-}
-.hy-hero__copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-}
-.hy-hero__badge {
-  margin-bottom: 0;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--hy-accent-border);
-  background: var(--hy-accent-soft);
-}
-.hy-hero__h1 {
-  margin: 0;
-  font-size: clamp(36px, 4.4vw, 54px);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  font-weight: 700;
+.hy-landing {
+  background: var(--hy-canvas);
   color: var(--hy-text);
-  max-width: 14ch;
+  overflow-x: clip;
 }
-.hy-hero__sub {
+
+.hy-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Section 1: Hero */
+.hy-hero {
+  padding: 84px 0 40px;
+}
+
+.hy-hero__copy {
+  max-width: 780px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.hy-hero__title {
   margin: 0;
-  font-size: 16.5px;
-  line-height: 1.6;
-  color: var(--hy-text-2);
-  max-width: 44ch;
+  font-size: clamp(2.75rem, 6.2vw, 4.75rem);
+  font-weight: 600;
+  letter-spacing: -0.042em;
+  line-height: 1.04;
+  color: var(--hy-text);
 }
-.hy-hero__ctas {
+
+.hy-hero__sub {
+  margin: 22px auto 0;
+  max-width: 600px;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: var(--hy-text-2);
+}
+
+.hy-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 4px;
-}
-.hy-hero__visual {
-  width: 100%;
-  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 32px;
 }
 
-/* Proof strip */
-.hy-proof {
-  border-top: 1px solid var(--hy-border);
-  background: color-mix(in srgb, var(--hy-panel) 70%, var(--hy-bg));
+.hy-hero__note {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--hy-text-3);
 }
-.hy-proof__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+
+.hy-hero__stage {
+  max-width: 1180px;
+  margin: 48px auto 0;
+  padding: 0 24px;
 }
-.hy-proof__item {
-  padding: 28px 20px;
-  border-right: 1px solid var(--hy-border);
+
+.hy-hero__frame {
+  border-radius: var(--hy-radius-xl);
+  overflow: hidden;
+  background: #0a0a0c;
+  border: 1px solid var(--hy-hairline);
 }
-.hy-proof__item:last-child { border-right: none; }
-.hy-proof__val {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+
+.hy-hero__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Shared Buttons & Links */
+.hy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.hy-btn--primary {
+  background: var(--hy-accent-fill);
+  color: #ffffff !important;
+}
+
+.hy-btn--primary:hover {
+  background: var(--hy-accent-fill-hover);
+  transform: translateY(-1px);
+}
+
+.hy-btn--secondary {
+  background: var(--hy-surface-2);
+  color: var(--hy-text) !important;
+  border: 1px solid var(--hy-hairline);
+}
+
+.hy-btn--secondary:hover {
+  background: var(--hy-surface-hover);
+  border-color: var(--hy-accent-ring);
+}
+
+.hy-link-chevron {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--hy-accent) !important;
+  text-decoration: none !important;
+  transition: color 150ms ease, gap 150ms ease;
+}
+
+.hy-link-chevron:hover {
+  color: var(--hy-accent-hover) !important;
+  gap: 6px;
+}
+
+/* Sections */
+.hy-section {
+  padding: 88px 0;
+}
+
+.hy-section--last {
+  padding-bottom: 112px;
+}
+
+.hy-section__head {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.hy-section__title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
   color: var(--hy-text);
 }
-.hy-proof__label {
-  margin-top: 4px;
-  font-size: 12.5px;
-  line-height: 1.45;
+
+.hy-section__sub {
+  margin: 14px 0 0;
+  font-size: 16.5px;
+  line-height: 1.55;
   color: var(--hy-text-2);
 }
 
-/* Asymmetric 5-cell Bento Grid */
+.hy-section__sub code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.9em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--hy-surface);
+  color: var(--hy-text);
+}
+
+/* Section 2: Measured Engineering Strip */
+.hy-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.hy-metric {
+  padding: 24px;
+  border-radius: var(--hy-radius-lg);
+  background: var(--hy-surface);
+}
+
+.hy-metric__value {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--hy-text);
+}
+
+.hy-metric__label {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--hy-text-2);
+}
+
+/* Section 3: Asymmetric 4-Cell Editorial Bento */
 .hy-bento {
-  margin-top: 40px;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 16px;
 }
-.hy-bento__c7 { grid-column: span 7; }
-.hy-bento__c5 { grid-column: span 5; }
-.hy-bento__c4 { grid-column: span 4; }
-.hy-bento__card {
+
+.hy-tile {
+  border-radius: var(--hy-radius-xl);
+  background: var(--hy-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hy-tile--wide {
+  grid-column: span 7;
+}
+
+.hy-tile--narrow {
+  grid-column: span 5;
+}
+
+.hy-tile--media .hy-tile__image {
+  background: #0a0a0c;
+  overflow: hidden;
+}
+
+.hy-tile--media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  max-height: 330px;
+}
+
+.hy-tile__body {
+  padding: 28px 30px 30px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.hy-tile--tonal {
+  padding: 30px;
+  justify-content: flex-start;
+}
+
+.hy-tile__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--hy-accent-soft);
+  color: var(--hy-accent);
+  margin-bottom: 20px;
+}
+
+.hy-tile h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--hy-text);
+}
+
+.hy-tile p {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--hy-text-2);
+}
+
+.hy-tile p code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--hy-surface-2);
+  color: var(--hy-text);
+}
+
+.hy-tile__link {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+/* Keycap list inside tonal tile */
+.hy-key-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 26px;
-  border-radius: var(--hy-radius-lg);
-  border: 1px solid var(--hy-border);
-  background: var(--hy-panel);
-  transition: border-color 0.16s ease, transform 0.16s ease;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hy-hairline);
 }
-.hy-bento__card:hover {
-  border-color: var(--hy-border-strong);
-  transform: translateY(-2px);
+
+.hy-key-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--hy-text-2);
 }
-.hy-bento__icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--hy-radius-sm);
-  border: 1px solid var(--hy-accent-border);
-  background: var(--hy-accent-soft);
-  color: var(--hy-accent);
+
+.hy-key-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
 }
-.hy-bento__card h3 {
+
+.hy-key-group kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 7px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--hy-text);
+  background: var(--hy-surface-2);
+  border: 1px solid var(--hy-hairline);
+}
+
+/* Mini specs inside tonal tile */
+.hy-mini-specs {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--hy-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hy-mini-specs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.hy-mini-specs dt {
+  color: var(--hy-text-3);
+}
+
+.hy-mini-specs dd {
   margin: 0;
-  font-size: 18px;
+  color: var(--hy-text);
+  font-weight: 500;
+}
+
+/* Section 5: Three Ways to Run (hairline-top typographic columns) */
+.hy-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.hy-mode {
+  padding-top: 24px;
+  border-top: 1px solid var(--hy-hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hy-mode__icon {
+  color: var(--hy-accent);
+  margin-bottom: 16px;
+}
+
+.hy-mode h3 {
+  margin: 0;
+  font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--hy-text);
 }
-.hy-bento__card p {
+
+.hy-mode__meta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--hy-text-3);
+}
+
+.hy-mode__body {
+  margin: 14px 0 22px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--hy-text-2);
+  flex: 1;
+}
+
+/* Section 6: Origin & Sponsors */
+.hy-origin-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 36px;
+  align-items: center;
+  padding-top: 48px;
+  border-top: 1px solid var(--hy-hairline);
+}
+
+.hy-origin__glyph {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--hy-accent);
+  margin-bottom: 10px;
+}
+
+.hy-origin h2 {
   margin: 0;
-  font-size: 14px;
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--hy-text);
+}
+
+.hy-origin p {
+  margin: 14px 0 0;
+  font-size: 15px;
   line-height: 1.65;
   color: var(--hy-text-2);
+  max-width: 520px;
 }
-.hy-bento__card code, .hy-inline {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  padding: 1px 5px;
-  border-radius: 5px;
-  background: var(--hy-elevated);
-  border: 1px solid var(--hy-border);
+
+.hy-sponsor {
+  padding: 30px;
+  border-radius: var(--hy-radius-xl);
+  background: var(--hy-surface);
+  border: 1px solid var(--hy-hairline);
 }
-.hy-bento__chips {
-  margin-top: auto;
-  padding-top: 8px;
+
+.hy-sponsor__head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.hy-bento__chips span {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--hy-text-2);
-  background: var(--hy-elevated);
-  border: 1px solid var(--hy-border);
-}
-.hy-bento__keys {
-  margin-top: auto;
-  padding-top: 8px;
-  display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 10px;
-  font-size: 12.5px;
-  color: var(--hy-text-2);
 }
-.hy-bento__keys > div {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.hy-bento__keys > div span { margin-left: 8px; }
 
-/* Comparison + Deploy split */
-.hy-split-2 {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
-  align-items: start;
-}
-.hy-table-wrap {
-  margin-top: 24px;
-  overflow-x: auto;
-  border-radius: var(--hy-radius-md);
-  border: 1px solid var(--hy-border);
-  background: var(--hy-panel);
-}
-.hy-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-.hy-table th, .hy-table td {
-  padding: 13px 14px;
-  text-align: left;
-  border-bottom: 1px solid var(--hy-border);
-  white-space: nowrap;
-}
-.hy-table tr:last-child td { border-bottom: none; }
-.hy-table th {
-  font-family: var(--vp-font-family-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--hy-text-3);
-  background: var(--hy-elevated);
-}
-.hy-table tr.is-henyali { background: var(--hy-accent-soft); }
-.hy-ok { color: var(--hy-accent); }
-.hy-muted { color: var(--hy-text-3); font-size: 12px; }
-
-.hy-deploy-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-top: 12px;
-}
-.hy-deploy-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: var(--hy-radius-md);
-  border: 1px solid var(--hy-border);
-  background: var(--hy-panel);
-}
-.hy-accent-ico { color: var(--hy-accent); flex-shrink: 0; margin-top: 2px; }
-.hy-deploy-card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--hy-text); }
-.hy-deploy-card p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--hy-text-2); }
-.hy-deploy-card code { font-family: var(--vp-font-family-mono); font-size: 11.5px; }
-.hy-deploy-cta { align-self: flex-start; margin-top: 6px; }
-
-/* Origin + Sponsor */
-.hy-footer-band { padding-bottom: 96px; }
-.hy-sponsor-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
+.hy-sponsor__icon {
+  display: inline-flex;
   align-items: center;
-}
-.hy-origin__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-}
-.hy-sponsor-card {
-  padding: 28px;
-  border-radius: var(--hy-radius-lg);
-  border: 1px solid var(--hy-accent-border);
-  background: var(--hy-panel);
-  box-shadow: var(--hy-shadow-md);
-}
-.hy-sponsor-card__head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-.hy-sponsor-card__icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--hy-radius-md);
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
   background: var(--hy-accent-soft);
   color: var(--hy-accent);
-  border: 1px solid var(--hy-accent-border);
-  flex-shrink: 0;
 }
-.hy-sponsor-card__head h3 { margin: 0; font-size: 18px; font-weight: 700; color: var(--hy-text); }
-.hy-sponsor-card__head p { margin: 2px 0 0; font-size: 12.5px; color: var(--hy-text-3); }
-.hy-milestones {
-  list-style: none;
+
+.hy-sponsor h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--hy-text);
+}
+
+.hy-sponsor p {
+  margin: 12px 0 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--hy-text-2);
+}
+
+.hy-sponsor__list {
   margin: 0 0 22px;
-  padding: 0;
+  padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--hy-text);
 }
-.hy-milestones li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.hy-ms-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--hy-accent);
-  margin-top: 6px;
-  flex-shrink: 0;
-}
-.hy-milestones strong { display: block; font-size: 13.5px; color: var(--hy-text); }
-.hy-milestones small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--hy-text-2); line-height: 1.45; }
-.hy-sponsor-btn { width: 100%; }
 
-@media (max-width: 1024px) {
-  .hy-hero { min-height: auto; padding-top: 40px; }
-  .hy-hero__grid { grid-template-columns: 1fr; gap: 36px; }
-  .hy-hero__h1 { max-width: none; }
-  .hy-proof__grid { grid-template-columns: repeat(2, 1fr); }
-  .hy-proof__item:nth-child(2) { border-right: none; }
-  .hy-proof__item:nth-child(-n+2) { border-bottom: 1px solid var(--hy-border); }
-  .hy-bento__c7, .hy-bento__c5, .hy-bento__c4 { grid-column: span 12; }
-  .hy-split-2, .hy-sponsor-grid { grid-template-columns: 1fr; }
+/* Responsive */
+@media (max-width: 960px) {
+  .hy-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hy-tile--wide,
+  .hy-tile--narrow {
+    grid-column: span 12;
+  }
+
+  .hy-modes {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hy-origin-grid {
+    grid-template-columns: 1fr;
+  }
 }
-@media (max-width: 640px) {
-  .hy-proof__grid { grid-template-columns: 1fr; }
-  .hy-proof__item { border-right: none; border-bottom: 1px solid var(--hy-border); }
-  .hy-proof__item:last-child { border-bottom: none; }
+
+@media (max-width: 767px) {
+  .hy-container,
+  .hy-hero__stage {
+    padding: 0 18px;
+  }
+
+  .hy-hero {
+    padding: 56px 0 24px;
+  }
+
+  .hy-hero__stage {
+    margin-top: 32px;
+  }
+
+  .hy-hero__frame {
+    border-radius: var(--hy-radius-lg);
+  }
+
+  .hy-section {
+    padding: 56px 0;
+  }
+
+  .hy-section--last {
+    padding-bottom: 72px;
+  }
+
+  .hy-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .hy-tile__body,
+  .hy-tile--tonal,
+  .hy-sponsor {
+    padding: 24px;
+  }
+
+  .hy-key-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
 }
 </style>

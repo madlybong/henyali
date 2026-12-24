@@ -1,44 +1,49 @@
 # Frequently Asked Questions
 
-## Is Henyali really free for teams and businesses?
+## Is Henyali free for teams and businesses?
 
-Yes. Henyali is licensed under **Apache-2.0** — no paid tiers, no seat limits, no license keys. You can use it personally, deploy it for your team, or self-host it across your organization. If you find it useful, consider [buying me a beer on GitHub Sponsors](https://github.com/sponsors/madlybong).
+Yes. Henyali is licensed under **Apache-2.0** with no paid tiers, seat limits, or license keys. You can use it personally, deploy it for a team, or self-host it inside an organization. Ongoing development is supported through [GitHub Sponsors](https://github.com/sponsors/madlybong).
 
-## Why does Windows show "Unknown publisher" (SmartScreen)?
+## Why does Windows SmartScreen warn about an "Unknown publisher"?
 
-Because `v0.2.0-beta.1` binaries are currently unsigned. Authenticode code-signing certificates cost money each year, and funding one is our **#1 GitHub Sponsors milestone**. In the meantime, you can verify `SHA256SUMS.txt` on the [Download](/download) page or build directly from source.
+Public beta builds (`v0.2.0-beta.1`) are currently unsigned. Authenticode code-signing certificates require an annual fee, and funding one is the first milestone on [GitHub Sponsors](https://github.com/sponsors/madlybong). In the meantime, verify `SHA256SUMS.txt` on the [Download](/download) page or compile directly from source.
 
 ## Can Henyali or Google read my passwords and notes?
 
-No. Every note, secret, `.env` table, and folder is compressed and encrypted locally on your device using `AES-256-GCM` + `Argon2id` before leaving your machine. Google Drive stores only unreadable `vault.v1.enc` bytes inside your hidden `appDataFolder`, and any optional self-hosted `apps/cloud-auth` server never receives vault bytes or decryption keys.
+No. Every note, secret card, `.env` table, and folder is compressed and encrypted locally using `AES-256-GCM` and `Argon2id` before leaving your machine. Google Drive receives only opaque `vault.v1.enc` ciphertext inside your hidden `appDataFolder`, and an optional self-hosted `apps/cloud-auth` broker never receives vault bytes or decryption keys.
 
-## Why Google Drive `appDataFolder` instead of your own cloud database?
+## Why use Google Drive `appDataFolder` instead of a custom cloud database?
 
-1. **You own the storage:** Your encrypted backup lives inside your personal 15 GB Google Drive — even if every Henyali server disappears tomorrow, your encrypted file is still yours.
-2. **Isolation:** `https://www.googleapis.com/auth/drive.appdata` cannot read, view, or touch any other file in your Drive.
-3. **Zero hosting bill:** Because encrypted blobs never touch any Henyali server, self-hosting the optional OAuth broker stays well inside free tiers (Deno Deploy + Neon Postgres, zero credit card).
+1. **You own the storage.** Your encrypted snapshot sits in your own Google Drive. Even if every Henyali server shuts down, your file stays in your account.
+2. **Scoped access.** Google classifies `https://www.googleapis.com/auth/drive.appdata` as a **Sensitive** scope rather than a Restricted scope. It cannot read, list, or edit any other file in your Drive, and personal or team self-hosting in External Testing mode (up to 100 test users) avoids paid CASA audits.
+3. **Zero blob hosting cost.** Because vault files never pass through the broker, self-hosting runs within free tiers on Deno Deploy and Neon Postgres with no credit card required.
 
-## What happens if my computer completely dies?
+## What happens if the author stops maintaining Henyali?
 
-If you connected Google Drive backup:
-1. Install Henyali Desktop on your new PC (or open `/vault` on your self-hosted server in any browser on macOS, Linux, or Windows).
-2. Click **Continue with Google**.
-3. Unlock `vault.v1.enc` with your **Vault Passphrase** or your printed **Emergency Recovery Card**.
+The full source code is public under Apache-2.0. The `AVLT` v1 binary format is documented openly on the [Architecture](/architecture) page, and any browser can decrypt your `vault.v1.enc` file using your passphrase or Emergency Recovery Card without contacting a central server.
 
-See [Recovery & Security](/guide/recovery-and-security) for details.
+## What happens if my computer dies?
 
-## What if I forget my passphrase AND lose my Recovery Card?
+If Google Drive backup is enabled:
 
-Because Henyali is genuinely zero-knowledge, **nobody** can unlock your vault without at least one of them. Print your Emergency Recovery Card immediately after setup and store it somewhere safe offline.
+1. Install Henyali Desktop on your new Windows PC, or open `/vault` on your self-hosted server in any browser on macOS, Linux, or Windows.
+2. Sign in with the same Google account.
+3. Unlock `vault.v1.enc` with your Vault Passphrase or your printed Emergency Recovery Card.
 
-## Why build with native C++20 instead of Electron?
+See [Recovery & Security](/guide/recovery-and-security) for the full walkthrough.
 
-Electron apps ship a full bundled Chromium browser (~200–350 MB RAM/disk) just to display text. By pairing a thin native **C++20 Win32 + WebView2** shell (~820 KB) with a shared Vue 3 interface, Henyali launches instantaneously, uses OpenSSL 3.5 directly, locks memory with `VirtualLock`, excludes secrets from `Win+V`, and integrates natively with the Windows tray and global hotkeys.
+## What if I forget my passphrase and lose my Recovery Card?
 
-## Are macOS and mobile apps planned?
+Because Henyali is zero-knowledge, nobody can reset or recover your vault without at least one of those two credentials. Print your Emergency Recovery Card during setup and store it offline.
 
-macOS native builds and Phase 2 hardware security keys (Windows Hello, TPM 2.0, YubiKey FIDO2 PRF) are on the roadmap — tracked alongside our [GitHub Sponsors milestones](https://github.com/sponsors/madlybong). Today, macOS and Linux users can already unlock and edit their Google Drive vault via the zero-knowledge Emergency Web Vault (`/vault`).
+## Why native C++20 instead of Electron?
 
-## Does Henyali collect any telemetry or analytics?
+Electron applications bundle a full Chromium runtime for every desktop install. By pairing a thin native C++20 Win32 and WebView2 executable (**945 KB**, **5.6 MB** complete portable ZIP with OpenSSL 3 and libcurl) with a shared Vue 3 interface, Henyali launches fast, locks key memory with `VirtualLock`, excludes secrets from `Win+V`, and integrates natively with the Windows system tray and global hotkeys.
 
-Zero. Neither the desktop app, the Linux server, the Cloud Auth broker, nor this documentation website uses analytics, tracking pixels, cookies for ads, or crash-reporting SDKs.
+## Are macOS builds and hardware security keys planned?
+
+Yes. Native macOS builds and Phase 2 hardware security key support (Windows Hello, TPM 2.0, FIDO2) are tracked alongside [GitHub Sponsors](https://github.com/sponsors/madlybong) milestones. Today, macOS and Linux users can access their Google Drive vault through the browser-based `/vault` recovery page.
+
+## Does Henyali collect telemetry or analytics?
+
+No. The desktop executable, Linux server, Cloud Auth broker, and this documentation website contain zero analytics, tracking pixels, ad cookies, or crash-reporting SDKs.
