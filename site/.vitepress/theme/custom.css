@@ -1,73 +1,303 @@
+/* ==========================================================================
+   Henyali (হেঁয়ালি) — Linear / Zed Precision Studio Design System
+   Self-hosted Geist + JetBrains Mono · Zero external requests · Single accent
+   ========================================================================== */
+
 :root {
-  --vp-c-brand-1: #148f60;
-  --vp-c-brand-2: #189865;
-  --vp-c-brand-3: #10784f;
-  --vp-c-brand-soft: rgba(20, 143, 96, 0.12);
+  --vp-font-family-base: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --vp-c-bg: #faf9f7;
-  --vp-c-bg-alt: #f3f1ec;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-bg-soft: #f3f1ec;
+  /* Crisp Slate Light Mode */
+  --hy-bg: #f8fafc;
+  --hy-panel: #ffffff;
+  --hy-elevated: #f1f5f9;
+  --hy-hover: #e8edf4;
+  --hy-border: #e2e8f0;
+  --hy-border-strong: #cbd5e1;
+  --hy-text: #0f172a;
+  --hy-text-2: #475569;
+  --hy-text-3: #64748b;
 
-  --vp-c-divider: #dfd9cf;
-  --vp-c-gutter: #e6e0d6;
+  /* Locked Single Accent: Emerald */
+  --hy-accent: #0f8a58;
+  --hy-accent-hover: #0b7349;
+  --hy-accent-soft: rgba(15, 138, 88, 0.1);
+  --hy-accent-border: rgba(15, 138, 88, 0.28);
+  --hy-accent-ink: #ffffff;
 
-  --vp-c-text-1: #18181b;
-  --vp-c-text-2: #4b4f58;
-  --vp-c-text-3: #6c7079;
+  /* Semantic Status Colors (strictly for status indicators) */
+  --hy-warn: #b45309;
+  --hy-warn-soft: rgba(180, 83, 9, 0.1);
+  --hy-danger: #b91c1c;
+  --hy-danger-soft: rgba(185, 28, 28, 0.1);
 
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(125deg, #10784f 0%, #3ecf8e 100%);
-  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(62, 207, 142, 0.25) 0%, transparent 70%);
-  --vp-home-hero-image-filter: blur(44px);
+  --hy-shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.14), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+  --hy-shadow-md: 0 10px 28px -10px rgba(15, 23, 42, 0.1);
+
+  /* Shape consistency scale */
+  --hy-radius-sm: 8px;
+  --hy-radius-md: 12px;
+  --hy-radius-lg: 16px;
+
+  /* VitePress token bridge */
+  --vp-c-bg: var(--hy-bg);
+  --vp-c-bg-alt: var(--hy-elevated);
+  --vp-c-bg-elv: var(--hy-panel);
+  --vp-c-bg-soft: var(--hy-elevated);
+  --vp-c-divider: var(--hy-border);
+  --vp-c-gutter: var(--hy-border);
+  --vp-c-text-1: var(--hy-text);
+  --vp-c-text-2: var(--hy-text-2);
+  --vp-c-text-3: var(--hy-text-3);
+  --vp-c-brand-1: var(--hy-accent);
+  --vp-c-brand-2: var(--hy-accent-hover);
+  --vp-c-brand-3: var(--hy-accent-hover);
+  --vp-c-brand-soft: var(--hy-accent-soft);
+  --vp-nav-height: 64px;
 }
 
 .dark {
-  --vp-c-brand-1: #3ecf8e;
-  --vp-c-brand-2: #4ee6a2;
-  --vp-c-brand-3: #2cb478;
-  --vp-c-brand-soft: rgba(62, 207, 142, 0.14);
+  /* Obsidian Dark Mode (Default) */
+  --hy-bg: #0d0f13;
+  --hy-panel: #14171e;
+  --hy-elevated: #1b1f29;
+  --hy-hover: #222735;
+  --hy-border: #272c38;
+  --hy-border-strong: #343b4b;
+  --hy-text: #eef1f6;
+  --hy-text-2: #a0a9ba;
+  --hy-text-3: #6f7889;
 
-  --vp-c-bg: #111317;
-  --vp-c-bg-alt: #161920;
-  --vp-c-bg-elv: #1a1e26;
-  --vp-c-bg-soft: #181b21;
+  --hy-accent: #3ecf8e;
+  --hy-accent-hover: #52dda0;
+  --hy-accent-soft: rgba(62, 207, 142, 0.12);
+  --hy-accent-border: rgba(62, 207, 142, 0.34);
+  --hy-accent-ink: #071911;
 
-  --vp-c-divider: #272c36;
-  --vp-c-gutter: #1f242e;
+  --hy-warn: #f59e0b;
+  --hy-warn-soft: rgba(245, 158, 11, 0.12);
+  --hy-danger: #f87171;
+  --hy-danger-soft: rgba(248, 113, 113, 0.12);
 
-  --vp-c-text-1: #eceef2;
-  --vp-c-text-2: #a9b2c1;
-  --vp-c-text-3: #7d8696;
+  --hy-shadow-lg: 0 28px 70px -24px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --hy-shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.56);
 }
 
+html, body {
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar single-line precision */
+.VPNavBar {
+  border-bottom: 1px solid var(--hy-border) !important;
+  backdrop-filter: blur(14px);
+}
 .VPNavBarTitle .title {
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
+  font-size: 16px;
+}
+.VPNavBarMenuLink {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+.VPNavBarMenuLink[href*='github.com/sponsors'] {
+  margin-left: 8px;
+  padding: 5px 12px !important;
+  line-height: 1.4 !important;
+  border-radius: 999px;
+  border: 1px solid var(--hy-accent-border);
+  background: var(--hy-accent-soft);
+  color: var(--hy-accent) !important;
+  font-weight: 600 !important;
+  align-self: center;
+}
+.VPNavBarMenuLink[href*='github.com/sponsors']:hover {
+  background: var(--hy-accent);
+  color: var(--hy-accent-ink) !important;
 }
 
-.VPHero .name {
+/* Styled keyboard keycaps inside docs & UI */
+kbd, .hy-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--hy-text);
+  background: var(--hy-elevated);
+  border: 1px solid var(--hy-border-strong);
+  box-shadow: 0 1px 0 var(--hy-border-strong);
+  white-space: nowrap;
+}
+
+/* Sidebar Sponsor Card (Docs pages) */
+.hy-sidebar-sponsor {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: var(--hy-radius-md);
+  border: 1px solid var(--hy-border);
+  background: var(--hy-panel);
+  text-decoration: none !important;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.hy-sidebar-sponsor:hover {
+  border-color: var(--hy-accent-border);
+  transform: translateY(-1px);
+}
+.hy-sidebar-sponsor__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--hy-radius-sm);
+  background: var(--hy-accent-soft);
+  color: var(--hy-accent);
+  flex-shrink: 0;
+}
+.hy-sidebar-sponsor__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.hy-sidebar-sponsor__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--hy-text);
+}
+.hy-sidebar-sponsor__desc {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--hy-text-2);
+}
+
+/* Docs polish */
+.vp-doc h1 {
   letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.vp-doc h2 {
+  letter-spacing: -0.02em;
+  border-top: 1px solid var(--hy-border);
+}
+.vp-doc table {
+  border-radius: var(--hy-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--hy-border);
+}
+.vp-doc code {
+  font-family: var(--vp-font-family-mono);
 }
 
-.VPFeature {
-  border-radius: 14px;
+/* Shared layout container for custom landing page */
+.hy-page {
+  width: 100%;
+  background: var(--hy-bg);
+  color: var(--hy-text);
+  overflow-x: clip;
 }
-
-.henyali-beta-strip {
-  max-width: 1152px;
-  margin: 0 auto 28px;
-  padding: 12px 18px;
-  border-radius: 12px;
-  border: 1px solid var(--vp-c-brand-soft);
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-text-1);
-  font-size: 14px;
-  text-align: center;
-}
-
-.henyali-section {
-  max-width: 1152px;
-  margin: 48px auto 0;
+.hy-container {
+  max-width: 1240px;
+  margin: 0 auto;
   padding: 0 24px;
+}
+
+/* Shared Buttons */
+.hy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--hy-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none !important;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.hy-btn:active {
+  transform: scale(0.98);
+}
+.hy-btn--primary {
+  background: var(--hy-accent);
+  color: var(--hy-accent-ink) !important;
+}
+.hy-btn--primary:hover {
+  background: var(--hy-accent-hover);
+}
+.hy-btn--secondary {
+  background: var(--hy-panel);
+  color: var(--hy-text) !important;
+  border-color: var(--hy-border-strong);
+}
+.hy-btn--secondary:hover {
+  background: var(--hy-elevated);
+  border-color: var(--hy-accent-border);
+}
+
+/* Section header */
+.hy-section {
+  padding: 88px 0;
+  border-top: 1px solid var(--hy-border);
+}
+.hy-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hy-accent);
+  margin-bottom: 12px;
+}
+.hy-h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--hy-text);
+}
+.hy-lead {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--hy-text-2);
+  max-width: 62ch;
+}
+
+.hy-mono {
+  font-family: var(--vp-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Remove VitePress default max-width constraint on custom layout: page */
+.VPPage .hy-page {
+  margin: 0;
 }

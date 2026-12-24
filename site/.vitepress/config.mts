@@ -8,48 +8,58 @@ export default defineConfig({
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: true,
+  appearance: 'dark',
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/henyali/logo.svg' }],
-    ['meta', { name: 'theme-color', content: '#111317' }],
-    ['meta', { property: 'og:title', content: 'Henyali (হেঁয়ালি) — Zero-Knowledge Encrypted Vault' }],
+    ['meta', { name: 'theme-color', content: '#0d0f13' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:title', content: 'Henyali (হেঁয়ালি) — Zero-Knowledge Encrypted Workspace' }],
     [
       'meta',
       {
         property: 'og:description',
         content:
-          'Native C++20 (~820 KB) Notion-calm encrypted workspace for API keys, credentials & private notes — zero Electron, zero subscription, synced to your own Google Drive.',
+          'Native C++20 (~820 KB) vault for API keys, credentials, and private notes. Encrypted locally with AES-256-GCM + Argon2id and backed up directly to your Google Drive.',
       },
     ],
   ],
 
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: 'Henyali · হেঁয়ালি',
+    siteTitle: 'Henyali',
 
     nav: [
-      { text: 'Guide', link: '/guide/getting-started' },
-      { text: 'Self-Hosting', link: '/guide/self-hosting' },
-      { text: 'Security', link: '/guide/recovery-and-security' },
-      { text: 'Privacy', link: '/privacy' },
-      { text: 'Beta v0.2.0', link: 'https://github.com/madlybong/henyali/releases' },
-      { text: 'Buy a Beer', link: 'https://github.com/sponsors/madlybong' },
+      { text: 'Guide', link: '/guide/getting-started', activeMatch: '^/guide/' },
+      { text: 'Download', link: '/download' },
+      { text: 'Self-Host', link: '/guide/self-hosting' },
+      { text: 'Security', link: '/architecture' },
+      { text: 'FAQ', link: '/faq' },
+      { text: 'Sponsor', link: 'https://github.com/sponsors/madlybong' },
     ],
 
     sidebar: [
       {
-        text: 'User Guide',
+        text: 'Start Here',
         items: [
-          { text: 'Getting Started (Beta)', link: '/guide/getting-started' },
+          { text: 'Download (Beta)', link: '/download' },
+          { text: 'Getting Started', link: '/guide/getting-started' },
+          { text: 'FAQ', link: '/faq' },
+        ],
+      },
+      {
+        text: 'Using Henyali',
+        items: [
           { text: 'Everyday Workspace', link: '/guide/everyday-workspace' },
-          { text: 'Sync & Google Drive Backup', link: '/guide/sync-and-backup' },
-          { text: 'Tray, Hotkeys & Notifications', link: '/guide/desktop-power-features' },
+          { text: 'Sync & Google Drive', link: '/guide/sync-and-backup' },
+          { text: 'Tray, Hotkeys & Alerts', link: '/guide/desktop-power-features' },
           { text: 'Recovery & Security', link: '/guide/recovery-and-security' },
         ],
       },
       {
-        text: 'Self-Hosting & Teams',
+        text: 'Engineering & Self-Hosting',
         items: [
+          { text: 'Architecture & Crypto', link: '/architecture' },
           { text: 'Self-Host for Free', link: '/guide/self-hosting' },
         ],
       },
@@ -77,8 +87,8 @@ export default defineConfig({
 
     footer: {
       message:
-        'Released under the <a href="https://github.com/madlybong/henyali/blob/main/LICENSE">Apache-2.0 License</a> &middot; Strictly Open-Source Beta &middot; <a href="https://github.com/sponsors/madlybong">Buy me a beer</a>',
-      copyright: 'Henyali (হেঁয়ালি) — Zero-knowledge encrypted workspace',
+        'Open source under <a href="https://github.com/madlybong/henyali/blob/main/LICENSE">Apache-2.0</a> · Public Beta v0.2.0-beta.1 · <a href="https://github.com/sponsors/madlybong">Sponsor on GitHub</a>',
+      copyright: 'Henyali (হেঁয়ালি) — Zero trackers, zero telemetry',
     },
   },
 })

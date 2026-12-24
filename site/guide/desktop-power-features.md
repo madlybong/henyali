@@ -14,26 +14,26 @@ Henyali is built to stay quietly out of your way until the exact second you need
 
 | Shortcut | Action |
 | :--- | :--- |
-| **`Ctrl+Alt+H`** | Restore Henyali from anywhere & open **Quick Find** immediately |
-| **`Ctrl+Shift+Alt+L`** | Lock Vault immediately & wipe decryption keys from memory |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> | Restore Henyali from anywhere & open **Quick Find** immediately |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> | Lock Vault immediately & wipe decryption keys from memory |
 
 Customize either combination under **Settings → Desktop**. If another application already uses a combo, Henyali detects the `RegisterHotKey` collision and displays **`Status: conflict`** so you can pick a clean shortcut.
 
 ## In-App Keyboard Shortcuts
 
-Press **`Ctrl+/`** (or **`F1`**) anytime to open the cheat-sheet modal:
+Press <kbd>Ctrl</kbd>+<kbd>/</kbd> (or <kbd>F1</kbd>) anytime to open the cheat-sheet modal:
 
 | Shortcut | Action |
 | :--- | :--- |
-| `Ctrl+K` | Quick Find & direct secret copy |
-| `Ctrl+N` | Create a new page |
-| `Ctrl+S` | Force immediate encrypted local save |
-| `Ctrl+Shift+S` | Force immediate Google Drive sync |
-| `Ctrl+L` | Lock Vault immediately |
-| `Ctrl+,` | Open Settings |
-| `Ctrl+/` or `F1` | Open Keyboard Shortcuts modal |
-| `Ctrl+Q` | Quit Henyali completely (flushes saves first) |
-| `Escape` | Close active dialog, popover, or Quick Find |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Quick Find & direct secret copy |
+| <kbd>Ctrl</kbd>+<kbd>N</kbd> | Create a new page |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> | Force immediate encrypted local save |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | Force immediate Google Drive sync |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Lock Vault immediately |
+| <kbd>Ctrl</kbd>+<kbd>,</kbd> | Open Settings |
+| <kbd>Ctrl</kbd>+<kbd>/</kbd> or <kbd>F1</kbd> | Open Keyboard Shortcuts modal |
+| <kbd>Ctrl</kbd>+<kbd>Q</kbd> | Quit Henyali completely (flushes saves first) |
+| <kbd>Escape</kbd> | Close active dialog, popover, or Quick Find |
 
 ## Calm Native OS Notifications
 

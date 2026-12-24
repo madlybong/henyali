@@ -9,6 +9,9 @@
     "docs:preview": "vitepress preview"
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@tabler/icons-vue": "^3.61.0",
     "vitepress": "^1.6.3"
   }
 }

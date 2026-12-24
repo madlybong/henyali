@@ -7,25 +7,20 @@ When connected to Google Drive, Henyali stores encrypted backups exclusively ins
 
 Henyali **cannot** see, read, modify, or delete any other file in your Google Drive.
 
-## Visual 6-State Sync Status
+## Interactive 6-State Sync Explorer
 
-Look at the bottom-left **Google Drive** card (mirrored live to your Windows system tray tooltip and menu):
+Click each state below to see the exact **Sidebar Status Card**, **Windows System Tray Tooltip**, and **Native OS Notification** behavior:
 
-| State | Meaning |
-| :--- | :--- |
-| **Synced · 2m ago** | Local vault checksum matches Google Drive exactly. |
-| **Syncing with Drive...** | Encrypted upload or download is currently in progress. |
-| **Saved locally · Syncing soon** | Changes are safely encrypted on this PC; Drive push is queued. |
-| **Offline · Saved locally** | No internet connection — your work stays saved locally and retries automatically. |
-| **Sync conflict · Review** | Two devices edited the exact same item while offline; both versions are preserved safely. |
-| **Sync paused · Reconnect** | Device was revoked or Google permission expired — sign in again to resume backup. |
+<SyncStateDemo />
 
-Click the status card to open the **Local Vault ⇄ Google Drive** details popover comparing:
+## Inspecting Local vs. Google Drive Details
+
+Click the bottom-left **Google Drive** card to open the **Local Vault ⇄ Google Drive** comparison popover:
 
 * Revision number, encrypted file size, and last saved time on **This PC** vs. **Google Drive**.
-* SHA-256 checksum match verification & **Safety copy present** badge.
+* SHA-256 checksum verification (`SHA-256 match` / `Local ahead of Drive`) & **Safety copy present** badge.
 * Recent sync activity log (last 5 events in your session).
-* One-click **Sync Now (`Ctrl+Shift+S`)**, **Review Conflicts**, and **Manage Devices & Security**.
+* One-click **Sync Now** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>), **Review Conflicts**, and **Manage Devices & Security**.
 
 ## Race-Free Multi-Device Merge
 

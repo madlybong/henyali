@@ -6,7 +6,7 @@ Henyali is open-source beta software under Apache-2.0. Windows portable builds a
 
 ## 1. Download or Build Henyali Desktop (Windows 10/11 x64)
 
-1. Download the latest portable ZIP from [GitHub Releases](https://github.com/madlybong/henyali/releases) (or [build from source](https://github.com/madlybong/henyali#quick-start)).
+1. Grab the portable Windows ZIP from the [Download page](/download) (includes SHA-256 verification and build-from-source steps).
 2. Extract the folder anywhere (no admin rights required) and launch **`henyali-desktop.exe`**.
 
 > **Single-Instance Protection:** Opening `henyali-desktop.exe` a second time smoothly brings your running tray window to the front instead of creating duplicate icons.
